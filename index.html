@@ -418,6 +418,26 @@ footer b{color:#fff}
  .steps li p{grid-column:2;font-size:15.5px}
  .steps-foot{margin-top:22px}
 }
+/* Custom search + alerts CTA in the results area */
+.cscta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px 28px;background:var(--dn);color:#fff;border-radius:16px;border-left:5px solid var(--li);padding:22px 26px 22px 24px;margin:0 0 20px;box-shadow:0 6px 20px rgba(23,50,63,.14)}
+.cscta .eyebrow{color:var(--li);display:block;margin-bottom:6px}
+.cscta h2{font:500 23px/1.25 Montserrat,Arial,sans-serif;color:#fff;letter-spacing:-.015em;margin:0 0 6px}
+.cscta p{margin:0;color:rgba(255,255,255,.82);font-size:15.5px;line-height:1.55}
+.cscta .btn{white-space:nowrap}
+#custom-search-modal{width:min(560px,calc(100% - 32px))}
+#custom-search-modal .cs-eyebrow{display:block;font:700 12px/1.2 Montserrat,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#5e8a00;margin:4px 0 6px}
+.cs-alerts{border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin:4px 0 2px;background:#f7f9fa}
+.cs-alerts legend,.cs-alerts .cs-leg{display:block;font:600 14px/1.3 Nunito,Arial,sans-serif;color:var(--dn);margin:0 0 8px;padding:0}
+.cs-alerts label{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.4;padding:5px 0;cursor:pointer;color:var(--ch)}
+.cs-alerts input{width:18px;height:18px;accent-color:#5e8a00;margin:0;flex:none}
+#cs-criteria{min-height:84px}
+.cs-hint{display:block;font-size:12.5px;color:var(--mu);margin-top:4px;line-height:1.4}
+@media (max-width:760px){
+ .cscta{grid-template-columns:1fr;padding:18px 18px 18px 16px;gap:14px;margin-bottom:16px}
+ .cscta h2{font-size:20px}
+ .cscta p{font-size:15px}
+ .cscta .btn{width:100%}
+}
 </style>
 </head>
 <body>
@@ -507,6 +527,14 @@ footer b{color:#fff}
 
 <div class="wrap">
  <div class="disclaimer" role="note"><div><b>Off-market research, not listings.</b> These homes are not for sale. Loan details come from public records and are estimates: values are county market values, balances are amortized from the recorded loan, and payments exclude HOA dues and FHA mortgage insurance. Assumptions need lender and servicer approval. We verify everything before any owner is contacted.</div></div>
+ <aside class="cscta" id="custom-search-cta" aria-labelledby="cscta-h">
+  <div>
+   <span class="eyebrow">Custom search &amp; alerts</span>
+   <h2 id="cscta-h">Have Kevin build your custom search + off-market &amp; probate alerts</h2>
+   <p>Tell us your area and criteria. We'll send matching assumable, off-market, and probate opportunities as they hit.</p>
+  </div>
+  <button class="btn btn-p" type="button" id="cs-open">Build my custom search</button>
+ </aside>
  <div class="grid" id="grid"></div>
  <div class="more" id="more"></div>
 </div>
@@ -635,6 +663,32 @@ footer b{color:#fff}
 </section>
 <footer><div class="wrap"><b>Kevin Donahue, Realtor® | eXp Realty, LLC</b> · PortlandRealEstate.guide. Information is deemed reliable but not guaranteed and is for research only. It is not an offer of credit or a loan estimate. Loan assumptions are subject to lender approval, and VA entitlement rules apply.</div></footer>
 
+<div class="modal" id="custom-search-modal" role="dialog" aria-modal="true" aria-labelledby="cs-h" aria-hidden="true">
+ <div class="mhead"><h2 id="cs-h">Build my custom search</h2><button class="x" data-close-cs aria-label="Close">×</button></div>
+ <div class="mbody">
+  <div class="cs-form-wrap">
+  <span class="cs-eyebrow">Custom search &amp; alerts</span>
+  <p>Tell Kevin what you're looking for. We'll set up your search and alert you when matching homes come up, including off-market and probate opportunities.</p>
+  <form class="form" id="csform" novalidate>
+   <div class="f full cs-alerts" role="group" aria-labelledby="cs-alerts-l">
+    <span class="cs-leg" id="cs-alerts-l">Alert me about</span>
+    <label><input type="checkbox" name="cs-alert" value="assumable" checked> Assumable low-rate loan matches</label>
+    <label><input type="checkbox" name="cs-alert" value="offmarket" checked> Off-market &amp; pre-market homes</label>
+    <label><input type="checkbox" name="cs-alert" value="probate" checked> Probate &amp; estate opportunities</label>
+   </div>
+   <div class="f full"><label for="cs-criteria">Target areas, budget &amp; must-haves</label><textarea id="cs-criteria" maxlength="1500" placeholder="Example: Lake Oswego or West Linn, up to $750k, 3+ beds, rate under 4%"></textarea><span class="cs-hint" id="cs-hint"></span></div>
+   <div class="f full"><label for="cs-name">Your name</label><input id="cs-name" required autocomplete="name"></div>
+   <div class="f"><label for="cs-email">Email</label><input id="cs-email" type="email" required autocomplete="email"></div>
+   <div class="f"><label for="cs-phone">Phone (optional, for faster alerts)</label><input id="cs-phone" type="tel" autocomplete="tel"></div>
+   <p class="full" id="cs-err" style="margin:0;color:#b5452f;font-size:14px" hidden></p>
+   <div class="full"><button class="btn btn-p" type="submit" style="width:100%">Send my custom search request</button></div>
+  </form>
+  <p class="fine">Your details are used only to set up your search and send the alerts you asked for.</p>
+  </div>
+  <div class="ok-state" hidden><div class="tick">✓</div><h3>Thanks, your request is in</h3><p>Kevin will build your custom search and follow up with matching assumable, off-market, and probate opportunities.</p><button class="btn btn-s" type="button" data-close-cs>Close</button></div>
+ </div>
+</div>
+
 <div class="scrim" id="scrim"></div>
 
 <div class="modal" id="m-seller-inquiry" role="dialog" aria-modal="true" aria-labelledby="si-h" aria-hidden="true">
@@ -705,7 +759,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const fmt$=n=>n==null?'—':'$'+Math.round(n).toLocaleString('en-US');
 const fmtK=n=>n==null?'—':(n>=1e6?'$'+(n/1e6).toFixed(n>=1e7?0:2).replace(/\.?0+$/,'')+'M':'$'+Math.round(n/1000)+'k');
 const num=v=>{const x=parseFloat(String(v).replace(/[^0-9.]/g,''));return isNaN(x)?0:x};
-const PAGE=24,FIRST=23;
+const PAGE=15,FIRST=14;
 let D,N,C,idx=[],shown=FIRST,saved=new Set(JSON.parse(localStorage.getItem('alf-saved')||'[]')),current=null,unlockReq=new Set(),lead=JSON.parse(localStorage.getItem('alf-lead')||'null');
 const A={cash:50000,rate:8,io:false,term:30};
 const F={};
@@ -877,6 +931,32 @@ function renderList(sent){
  prefillLead();
 }
 
+let csFocus=null;
+const CS_ALERTS={assumable:'Assumable low-rate loan matches',offmarket:'Off-market & pre-market homes',probate:'Probate & estate opportunities'};
+function csActiveFilters(){
+ readF();const out={};
+ filterDefs.forEach(([id,k,lab])=>{if(F[k])out[k]=lab(F[k])});
+ if($('#sort').value!=='rate')out.sort=$('#sort').selectedOptions[0].textContent;
+ return out;
+}
+function openCS(){
+ csFocus=document.activeElement;const m=$('#custom-search-modal');
+ m.querySelector('.cs-form-wrap').hidden=false;m.querySelector('.ok-state').hidden=true;
+ const form=$('#csform');form.reset();$('#cs-err').hidden=true;
+ const af=csActiveFilters();const vals=Object.values(af).filter(v=>v!==af.sort);
+ $('#cs-criteria').value=vals.length?vals.join(', '):'';
+ $('#cs-hint').textContent=vals.length?'Filled in from your current search filters. Edit or add anything you like.':'No filters set yet. Add your target areas, budget, and must-haves.';
+ if(lead){if(lead.name)$('#cs-name').value=lead.name;if(lead.email)$('#cs-email').value=lead.email;if(lead.phone)$('#cs-phone').value=lead.phone}
+ m.classList.add('on');m.setAttribute('aria-hidden','false');$('#scrim').classList.add('on');document.body.style.overflow='hidden';
+ ev('custom_search_open',{active_filters:vals.length});
+ setTimeout(()=>{($('#cs-name').value?$('#cs-criteria'):$('#cs-name')).focus()},60);
+}
+function closeCS(){
+ const m=$('#custom-search-modal');if(!m.classList.contains('on'))return false;
+ m.classList.remove('on');m.setAttribute('aria-hidden','true');
+ if(!$$('.drawer.on').length&&!$('#m-unlock').classList.contains('on')&&!$$('.modal.on').length){$('#scrim').classList.remove('on');document.body.style.overflow=''}
+ if(csFocus&&csFocus.focus)csFocus.focus();return true;
+}
 let sellerFocus=null;
 function openSeller(kind){sellerFocus=document.activeElement;const m=$('#m-seller-'+kind);m.querySelector('.seller-form-wrap').hidden=false;m.querySelector('.ok-state').hidden=true;m.querySelector('form').reset();m.querySelector('[id$="-err"]').hidden=true;m.classList.add('on');m.setAttribute('aria-hidden','false');$('#scrim').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>{const f=m.querySelector('input');if(f)f.focus()},60)}
 function closeSeller(){const open=$$('.modal.on').filter(m=>m.id.indexOf('m-seller-')===0);if(!open.length)return false;open.forEach(m=>{m.classList.remove('on');m.setAttribute('aria-hidden','true')});if(!$$('.drawer.on').length&&!$('#m-unlock').classList.contains('on')){$('#scrim').classList.remove('on');document.body.style.overflow=''}if(sellerFocus)sellerFocus.focus();return true}
@@ -910,12 +990,14 @@ function bind(){
  $('#a-cash').addEventListener('blur',()=>$('#a-cash').value=fmt$(A.cash));$('#a-rate').addEventListener('blur',()=>$('#a-rate').value=A.rate.toFixed(2).replace(/0$/,'')+'%');
  $$('#a-structure button').forEach(b=>b.onclick=()=>{A.io=b.dataset.v==='io';$$('#a-structure button').forEach(x=>x.setAttribute('aria-pressed',x===b));rerender()});
  document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-save],[data-open],[data-clear],[data-close],[data-unsave],[data-unlock],[data-close-modal],[data-close-seller],[data-seller],#loadmore,#reset2,#open-list,#dp-golist,#scrim');if(!t)return;
+  const t=e.target.closest('[data-save],[data-open],[data-clear],[data-close],[data-unsave],[data-unlock],[data-close-modal],[data-close-seller],[data-close-cs],[data-seller],#cs-open,#loadmore,#reset2,#open-list,#dp-golist,#scrim');if(!t)return;
+  if(t.id==='cs-open')return openCS();
+  if(t.hasAttribute('data-close-cs'))return closeCS();
   if(t.hasAttribute('data-seller'))return openSeller(t.getAttribute('data-seller'));
   if(t.hasAttribute('data-unlock'))return openUnlock(t.getAttribute('data-unlock'));
   if(t.hasAttribute('data-close-seller'))return closeSeller();
   if(t.hasAttribute('data-close-modal'))return closeUnlock();
-  if(t.id==='scrim'){if(closeSeller())return;if(closeUnlock())return;return closeD()}
+  if(t.id==='scrim'){if(closeCS())return;if(closeSeller())return;if(closeUnlock())return;return closeD()}
   if(t.hasAttribute('data-close'))return closeD();
   if(t.dataset.save!=null)return toggleSave(+t.dataset.save);
   if(t.dataset.open!=null)return openProp(+t.dataset.open);
@@ -929,6 +1011,16 @@ function bind(){
  document.addEventListener('input',e=>{if(e.target.id==='dp-cash'){dCash=num(e.target.value);s2()}if(e.target.id==='dp-price'){dPrice=num(e.target.value)||null;s2()}});
  document.addEventListener('focusout',e=>{if(e.target.id==='dp-cash'&&dCash!=null)e.target.value=fmt$(dCash);if(e.target.id==='dp-price'&&dPrice!=null)e.target.value=fmt$(dPrice)});
  document.addEventListener('submit',e=>{
+  if(e.target.id==='csform'){e.preventDefault();
+   const v=id=>$(id).value.trim();const name=v('#cs-name'),email=v('#cs-email'),phone=v('#cs-phone'),err=$('#cs-err');
+   const alerts=$$('#csform input[name="cs-alert"]:checked').map(x=>x.value);
+   let problem='';
+   if(!name)problem='Please add your name.';else if(!/^\S+@\S+\.\S+$/.test(email))problem='Please add a valid email.';else if(phone&&phone.replace(/\D/g,'').length<10)problem='Please check the phone number.';else if(!alerts.length)problem='Please choose at least one alert type.';
+   if(problem){err.hidden=false;err.textContent=problem;return}
+   err.hidden=true;
+   sendLead({type:'custom_search_alert',name,email,phone,alerts,criteria:v('#cs-criteria'),activeFilters:csActiveFilters()});
+   ev('custom_search_submit',{alert_count:alerts.length});
+   const m=$('#custom-search-modal');m.querySelector('.cs-form-wrap').hidden=true;m.querySelector('.ok-state').hidden=false;return}
   if(e.target.id==='siform'||e.target.id==='soform'){e.preventDefault();
    const inq=e.target.id==='siform',pre=inq?'#si-':'#so-',err=$(pre+'err'),m=$('#m-seller-'+(inq?'inquiry':'optout'));
    const v=id=>{const el=$(id);return el?el.value.trim():''};
@@ -956,7 +1048,7 @@ function bind(){
   const payload={name,email,phone:$('#o-phone').value.trim(),plan:$('#o-plan').value,note:$('#o-note').value.trim(),ids:[...saved],submittedAt:new Date().toISOString()};
   if(lead)payload.signupSource='street-view-unlock';
   window.__lastOutreach=payload;sendLead({type:'outreach',name,email,phone:payload.phone,plan:payload.plan,note:payload.note,ids:payload.ids,homes:payload.ids.map(id=>{const i=C.id.indexOf(id);return i<0?null:{id,city:city(i),zip:C.zip[i],rate:C.rate[i],loanType:L(i)}}).filter(Boolean)});ev('outreach_submit',{property_count:payload.ids.length,plan:payload.plan});renderList(payload)});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(closeSeller())return;closeD()}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(closeCS())return;if(closeSeller())return;closeD()}});
 }
 function rerender(){if(['pay'].includes($('#sort').value))sortIdx(idx);render();if(current!=null&&$('#d-prop').classList.contains('on')){dCash=null;drawerBody()}if($('#d-list').classList.contains('on'))renderList()}
 })();
