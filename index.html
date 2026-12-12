@@ -382,6 +382,17 @@ footer b{color:#fff}
 .modal .ok-state p{margin:0 0 18px;color:var(--ch)}
 @media (max-width:900px){.seller-card{grid-template-columns:1fr}.seller-actions{min-width:0}}
 @media (max-width:767px){.seller{padding:0 0 40px}.seller-card{padding:22px 18px}.seller-card h2{font-size:22px}}
+
+/* Branded light header with PRE | black eXp lockup for lead-capture drawer/modals */
+.brand-head{display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:10px 12px;background:#fff;border-bottom:3px solid var(--li);padding:14px 22px 13px!important}
+.modal .brand-head{border-radius:16px 16px 0 0;position:sticky;top:0;z-index:2}
+.brand-head .bh-logo{display:block;grid-column:1;grid-row:1;justify-self:start;height:34px;width:auto;max-width:100%}
+.brand-head .x{grid-column:2;grid-row:1;justify-self:end;background:#fff;border-color:var(--ln2);color:var(--nv)}
+.brand-head .x:hover{border-color:var(--nv)}
+.brand-head .x:focus-visible{outline:3px solid var(--nv);outline-offset:2px}
+.brand-head h2{grid-column:1/-1;grid-row:2;margin:0;color:var(--dn)!important;font-size:20px;line-height:1.3}
+.modal .brand-head + .mbody{padding-top:16px}
+@media (max-width:420px){.brand-head{padding:12px 16px 12px!important;gap:8px 10px}.brand-head .bh-logo{height:30px}.brand-head h2{font-size:19px}}
 /* Navy drawer header so the white logo letters read clearly */
 .dhead-logo{background:var(--dn);border-bottom:1px solid rgba(255,255,255,.12)}
 .dhead-logo h2{color:#fff}
@@ -744,7 +755,7 @@ footer b{color:#fff}
 <footer><div class="wrap"><b>Kevin Donahue, Realtor® | eXp Realty, LLC</b> · PortlandRealEstate.guide. Information is deemed reliable but not guaranteed and is for research only. It is not an offer of credit or a loan estimate. Loan assumptions are subject to lender approval, and VA entitlement rules apply.</div></footer>
 
 <div class="modal" id="custom-search-modal" role="dialog" aria-modal="true" aria-labelledby="cs-h" aria-hidden="true">
- <div class="mhead"><h2 id="cs-h">Build my custom search</h2><button class="x" data-close-cs aria-label="Close">×</button></div>
+ <div class="mhead brand-head"><img class="bh-logo" src="/assets/pre-exp-lockup-light.png" alt="PortlandRealEstate.guide | eXp Realty" width="562" height="142" decoding="async"><h2 id="cs-h">Build my custom search</h2><button class="x" data-close-cs aria-label="Close">×</button></div>
  <div class="mbody">
   <div class="cs-form-wrap">
   <span class="cs-eyebrow">Custom search &amp; alerts</span>
@@ -815,12 +826,12 @@ footer b{color:#fff}
  <div class="dfoot" id="dp-foot"></div>
 </aside>
 <aside class="drawer" id="d-list" role="dialog" aria-modal="true" aria-labelledby="dl-h" aria-hidden="true">
- <div class="dhead"><h2 id="dl-h">My outreach list</h2><button class="x" data-close aria-label="Close">×</button></div>
+ <div class="dhead brand-head"><img class="bh-logo" src="/assets/pre-exp-lockup-light.png" alt="PortlandRealEstate.guide | eXp Realty" width="562" height="142" decoding="async"><h2 id="dl-h">My outreach list</h2><button class="x" data-close aria-label="Close">×</button></div>
  <div class="dbody" id="dl-body"></div>
 </aside>
 
 <div class="modal" id="m-unlock" role="dialog" aria-modal="true" aria-labelledby="mu-h" aria-hidden="true">
- <div class="mhead"><h2 id="mu-h">Unlock nearby Street View</h2><button class="x" data-close-modal aria-label="Close">×</button></div>
+ <div class="mhead brand-head"><img class="bh-logo" src="/assets/pre-exp-lockup-light.png" alt="PortlandRealEstate.guide | eXp Realty" width="562" height="142" decoding="async"><h2 id="mu-h">Unlock nearby Street View</h2><button class="x" data-close-modal aria-label="Close">×</button></div>
  <div class="mbody">
   <p id="mu-p">Sign up once to explore Google Street View within ~0.25 miles of every home so you can check out the area. Exact addresses stay private — after you shortlist a home, we'll send you a photo of the actual house before any mailer goes out.</p>
   <form class="form" id="uform" novalidate>
