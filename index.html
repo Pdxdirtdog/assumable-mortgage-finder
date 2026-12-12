@@ -490,6 +490,13 @@ footer b{color:#fff}
  .cscta{margin:22px 0 6px}
  .bar .csbtn{order:4;flex-basis:100%;justify-content:center;min-height:40px}
 }
+/* v21: bold DPA selling-point callouts */
+.dpacalls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:4px 0 6px}
+.dpacall{grid-column:span 2;display:flex;flex-direction:column;justify-content:center;gap:6px;background:var(--dn);color:#fff;border-radius:12px;border-top:4px solid var(--li);padding:16px 18px 17px;box-shadow:0 6px 18px rgba(23,50,63,.16);min-height:104px}
+.dpacall.dpacall-wide{grid-column:span 3}
+.dpacall b{display:block;font:600 26px/1.15 Montserrat,Arial,sans-serif;color:var(--li);letter-spacing:-.015em}
+.dpacall span{display:block;font:600 15.5px/1.35 Nunito,Arial,sans-serif;color:#fff}
+@media (max-width:900px){.dpacalls{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dpacall,.dpacall.dpacall-wide{grid-column:span 1}.dpacall:last-child{grid-column:span 2}.dpacall b{font-size:22px}.dpacall span{font-size:14.5px}.dpacall{padding:13px 14px 14px;min-height:92px}}
 </style>
 </head>
 <body>
@@ -548,6 +555,7 @@ footer b{color:#fff}
    <div class="phead"><h3>More filters</h3><button class="btn btn-ghost btn-sm" id="reset">Reset all filters</button></div>
    <div class="pgrid">
     <div class="f"><label for="m-county">County</label><select id="m-county"><option value="">Any county</option></select></div>
+    <div class="f"><label for="m-type">Property type</label><select id="m-type"><option value="">All property types</option></select></div>
     <div class="f"><label for="m-baths">Min baths</label><select id="m-baths"><option value="">Any</option><option value="1.5">1.5+</option><option value="2">2+</option><option value="2.5">2.5+</option><option value="3">3+</option></select></div>
     <div class="f"><label for="m-sqft">Min sq ft</label><select id="m-sqft"><option value="">Any</option><option>1000</option><option>1500</option><option>2000</option><option>2500</option><option>3000</option></select></div>
     <div class="f"><label for="m-lot">Min lot size</label><select id="m-lot"><option value="">Any</option><option value="5000">5,000 sq ft</option><option value="7500">7,500 sq ft</option><option value="10890">1/4 acre</option><option value="21780">1/2 acre</option><option value="43560">1 acre</option></select></div>
@@ -620,7 +628,13 @@ footer b{color:#fff}
   <div class="dpa dpa-panel" id="dpa-details">
    <div class="dpa-teaser">
     <h3>Three verified 2026 Oregon &amp; Portland programs</h3>
-    <div class="tbadges"><span>Up to $80k–$100k inside Portland</span><span>Up to $60k statewide</span><span>Local shared-appreciation assistance</span><span>0% interest and $0 monthly payments for eligible buyers</span><span>How assistance pairs with assumable loans</span></div>
+    <div class="dpacalls" role="list">
+     <div class="dpacall" role="listitem"><b>Up to $80k–$100k</b><span>Inside Portland</span></div>
+     <div class="dpacall" role="listitem"><b>Up to $60k</b><span>Statewide</span></div>
+     <div class="dpacall" role="listitem"><b>0% interest · $0/mo</b><span>Monthly payments for eligible buyers</span></div>
+     <div class="dpacall dpacall-wide" role="listitem"><b>Shared-appreciation</b><span>Local shared-appreciation assistance</span></div>
+     <div class="dpacall dpacall-wide" role="listitem"><b>Pairs with assumables</b><span>How assistance pairs with assumable loans</span></div>
+    </div>
    </div>
    <div class="dpa-lockwrap">
    <div class="dpa-locked-content">
@@ -737,7 +751,7 @@ footer b{color:#fff}
    <div class="f full"><label for="cs-criteria">Target areas, budget &amp; must-haves</label><textarea id="cs-criteria" maxlength="1500" placeholder="Example: Lake Oswego or West Linn, up to $750k, 3+ beds, rate under 4%"></textarea><span class="cs-hint" id="cs-hint"></span></div>
    <div class="f full"><label for="cs-name">Your name</label><input id="cs-name" required autocomplete="name"></div>
    <div class="f"><label for="cs-email">Email</label><input id="cs-email" type="email" required autocomplete="email"></div>
-   <div class="f"><label for="cs-phone">Phone (optional, for faster alerts)</label><input id="cs-phone" type="tel" autocomplete="tel"></div>
+   <div class="f"><label for="cs-phone">Phone (required for alerts)</label><input id="cs-phone" type="tel" required aria-required="true" autocomplete="tel"></div>
    <p class="full" id="cs-err" style="margin:0;color:#b5452f;font-size:14px" hidden></p>
    <div class="full"><button class="btn btn-p" type="submit" style="width:100%">Send my custom search request</button></div>
   </form>
@@ -840,6 +854,7 @@ function init(){
  const zips=[...new Set(C.zip)].sort();
  $('#loclist').innerHTML=D.dicts.city.map(c=>'<option value="'+c+'">').join('')+zips.map(z=>'<option value="'+z+'">').join('');
  $('#m-county').innerHTML+=D.dicts.county.map(c=>'<option>'+c+'</option>').join('');
+ if(D.dicts.type)$('#m-type').innerHTML+=D.dicts.type.map((t,j)=>'<option value="'+j+'">'+t+'</option>').join('');
  $$('select option').forEach(o=>{if(!o.hasAttribute('value'))o.setAttribute('value',o.textContent)});
  $$('select option').forEach(o=>{if(!o.textContent.match(/[a-z+%]/i)&&/^\d+$/.test(o.textContent)&&o.closest('#q-val,#m-bal,#m-gap'))o.textContent=(o.closest('#q-val')?'Up to ':o.closest('#m-gap')?'Up to ':'')+fmtK(+o.textContent)});
  $$('#m-sqft option').forEach(o=>{if(/^\d+$/.test(o.textContent))o.textContent=(+o.textContent).toLocaleString()+'+ sq ft'});
@@ -849,7 +864,7 @@ function init(){
 const filterDefs=[
  ['q-loc','loc',v=>v,v=>v],['q-rate','rate',v=>'Rate ≤ '+(+v).toFixed(1)+'%'],['q-val','val',v=>'Value ≤ '+fmtK(+v)],['q-loan','loan',v=>v+' loans'],['q-beds','beds',v=>v+'+ beds'],
  ['m-county','county',v=>v+' County',1],['m-baths','baths',v=>v+'+ baths',1],['m-sqft','sqft',v=>(+v).toLocaleString()+'+ sq ft',1],['m-lot','lot',v=>$('#m-lot').selectedOptions[0].textContent+'+ lot',1],
- ['m-yr','yr',v=>'Mortgage '+v+'+',1],['m-bal','bal',v=>'Balance ≥ '+fmtK(+v),1],['m-gap','gap',v=>'Gap ≤ '+fmtK(+v),1],['m-share','share',v=>'Share ≥ '+Math.round(v*100)+'%',1],['m-built','built',v=>'Built '+v+'+',1]];
+ ['m-yr','yr',v=>'Mortgage '+v+'+',1],['m-bal','bal',v=>'Balance ≥ '+fmtK(+v),1],['m-gap','gap',v=>'Gap ≤ '+fmtK(+v),1],['m-share','share',v=>'Share ≥ '+Math.round(v*100)+'%',1],['m-built','built',v=>'Built '+v+'+',1],['m-type','type',v=>D.dicts.type[+v],1]];
 function readF(){filterDefs.forEach(([id,k])=>F[k]=$('#'+id).value.trim())}
 function run(){
  const t0=performance.now();readF();
@@ -876,6 +891,7 @@ function run(){
   if(gap<1e12&&Math.max(0,C.value[i]-b)>gap)continue;
   if(share&&b/C.value[i]<share)continue;
   if(built&&!(C.yr[i]>=built))continue;
+  if(F.type!==''&&F.type!=null&&C.type&&C.type[i]!==+F.type)continue;
   if(A.no2&&(C.bal[i]==null||Math.max(0,C.value[i]-C.bal[i])>A.cash))continue;
   out.push(i);
  }
@@ -1081,7 +1097,7 @@ function bind(){
    const v=id=>$(id).value.trim();const name=v('#cs-name'),email=v('#cs-email'),phone=v('#cs-phone'),err=$('#cs-err');
    const alerts=$$('#csform input[name="cs-alert"]:checked').map(x=>x.value);
    let problem='';
-   if(!name)problem='Please add your name.';else if(!/^\S+@\S+\.\S+$/.test(email))problem='Please add a valid email.';else if(phone&&phone.replace(/\D/g,'').length<10)problem='Please check the phone number.';else if(!alerts.length)problem='Please choose at least one alert type.';
+   if(!name)problem='Please add your name.';else if(!/^\S+@\S+\.\S+$/.test(email))problem='Please add a valid email.';else if(!phone)problem='Please add your phone number so we can send your alerts.';else if(phone.replace(/\D/g,'').length<10)problem='Please check the phone number.';else if(!alerts.length)problem='Please choose at least one alert type.';
    if(problem){err.hidden=false;err.textContent=problem;return}
    err.hidden=true;
    sendLead({type:'custom_search_alert',name,email,phone,alerts,criteria:v('#cs-criteria'),activeFilters:csActiveFilters()});
