@@ -438,21 +438,77 @@ footer b{color:#fff}
  .cscta p{font-size:15px}
  .cscta .btn{width:100%}
 }
+/* v18: hero right column logo + exclusivity callout */
+.hero-side{display:flex;flex-direction:column;align-items:flex-start;gap:14px;flex:0 1 380px;max-width:400px}
+.hero-logo{display:block;line-height:0}
+.hero-logo img{display:block;height:48px;width:auto}
+.hero-only{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-left:4px solid var(--li);border-radius:12px;padding:14px 16px 15px}
+.hero-only .eyebrow{display:block;color:var(--li);font-size:12px;margin-bottom:6px}
+.hero-only p{margin:0;font-size:15px;line-height:1.55;color:rgba(255,255,255,.9)}
+.hero-side .hero-links{margin-top:2px}
+@media (max-width:760px){.hero-side{flex:1 1 100%;max-width:none;gap:12px}.hero-logo img{height:34px}.hero-only p{font-size:14.5px}}
+/* v18: Portland Probate Properties CTA card */
+.probcta{padding:0;gap:0;overflow:hidden;border-radius:12px;background:#fff;align-self:stretch;height:auto}
+.probcta .pc-media{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;width:100%;aspect-ratio:16/9;background:var(--dn);padding:18px 20px;position:relative;text-decoration:none}
+.probcta .pc-media::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--li)}
+.probcta .pc-media .pc-k{font:700 12px/1.2 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--li)}
+.probcta .pc-media .pc-t{font:500 30px/1.12 Montserrat,sans-serif;color:#fff;letter-spacing:-.02em}
+.probcta .pc-media .pc-s{font:600 15px/1.35 Nunito,sans-serif;color:rgba(255,255,255,.82)}
+.probcta .pc-body{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px;flex:1}
+.probcta .gc-kick{font:700 12px/1.2 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5e8a00}
+.probcta h3{font:500 22px/1.25 Montserrat,sans-serif;color:var(--dn);letter-spacing:-.015em;margin:0}
+.probcta p{margin:0;font-size:15px;line-height:1.5;color:var(--ch)}
+.probcta .pc-actions{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:8px}
+.probcta .pc-actions .btn{width:100%}
+.probcta .pc-alt{font:600 14px/1.4 Nunito,sans-serif;color:var(--nv);text-decoration:underline;text-decoration-color:var(--li);text-decoration-thickness:2px;text-underline-offset:4px;text-align:center}
+/* v18: no 2nd mortgage option */
+.no2nd{margin-top:14px;padding:12px 14px;border:1px solid var(--ln);border-radius:12px;background:#f7f9fa}
+.no2nd label{display:flex;align-items:center;gap:10px;font:600 15px/1.35 Nunito,sans-serif;color:var(--dn);cursor:pointer}
+.no2nd input{width:18px;height:18px;accent-color:#5e8a00;margin:0;flex:none}
+.no2nd .no2nd-help{display:block;margin:4px 0 0 28px;font-size:13px;line-height:1.45;color:var(--mu)}
+.paygrid.is-no2nd .f-2nd{opacity:.45}
+.paygrid.is-no2nd .f-2nd input,.paygrid.is-no2nd .f-2nd select,.paygrid.is-no2nd .f-2nd button{pointer-events:none;cursor:not-allowed;background:#eef1f3}
+.paygrid.is-no2nd .f-2nd .seg{background:#eef1f3}
+.chip.chip-no2{border-color:var(--li);background:#f3f9e3;color:var(--dn)}
+
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 368px;gap:36px;align-items:stretch}
+.hero-main{display:flex;flex-direction:column;justify-content:space-between}
+.hero-main .stats{flex:0 0 auto;margin-top:28px;max-width:740px}
+.hero-grid .hero-side{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:18px;width:100%;max-width:none;padding-top:2px}
+.hero-grid .hero-logo{display:block;width:100%}
+.hero-grid .hero-logo img{width:100%;max-width:348px;height:auto;display:block}
+@media (max-width:960px){.hero-grid{grid-template-columns:1fr;gap:22px}.hero-grid .hero-side{justify-content:flex-start;gap:16px;padding-top:0}.hero-grid .hero-logo img{max-width:290px}}
+/* v19 option 2: custom search banner below the grid; toolbar button */
+.cscta{margin:26px 0 8px}
+.cs-short{display:none}
+.bar .csbtn{white-space:nowrap}
+.bar .csbtn{margin-left:auto}
+@media (max-width:1100px){.bar .wrap{height:auto;flex-wrap:wrap;row-gap:8px;padding-top:8px;padding-bottom:8px}.stick .bar .wrap{height:auto;flex-wrap:wrap}}
+@media (max-width:767px){.bar .csbtn{order:4;flex:1 1 100%;margin-left:0;justify-content:center;min-height:40px}}
+@media (max-width:420px) and (min-width:375px){.stick .bar .wrap{flex-wrap:wrap}}
+@media (max-width:760px){
+ .cscta{margin:22px 0 6px}
+ .bar .csbtn{order:4;flex-basis:100%;justify-content:center;min-height:40px}
+}
 </style>
 </head>
 <body>
 <header class="hero">
- <div class="wrap">
-  <div class="eyebrow">Off-market research tool</div>
-  <h1>Assumable Loan Finder</h1>
-  <p class="hero-lead">Browse off-market Portland-area homes whose owners carry assumable FHA, VA or USDA loans. Shortlist the ones you like privately, and we verify each loan and reach out to the owners for you.</p>
-  <div class="hero-row">
+ <div class="wrap hero-grid">
+  <div class="hero-main">
+   <div class="eyebrow">Off-market research tool</div>
+   <h1>Assumable Loan Finder</h1>
+   <p class="hero-lead">Browse off-market Portland-area homes whose owners carry assumable FHA, VA or USDA loans. Shortlist the ones you like privately, and we verify each loan and reach out to the owners for you.</p>
    <div class="stats" id="stats" aria-live="polite">
     <div class="stat"><b id="s-all">–</b><span>homes in the dataset</span></div>
     <div class="stat"><b id="s-30">–</b><span>rates at 3.0% or less</span></div>
     <div class="stat"><b id="s-35">–</b><span>rates at 3.5% or less</span></div>
     <div class="stat"><b id="s-40">–</b><span>rates at 4.0% or less</span></div>
    </div>
+  </div>
+  <div class="hero-side">
+   <a class="hero-logo" href="https://www.portlandrealestate.guide/" aria-label="PortlandRealEstate.guide home"><img src="https://cdn.sitephotos.sierrastatic.com/7740_logo_blank-project-1--20260521051250.png" alt="PortlandRealEstate.guide | eXp Realty" width="562" height="142" decoding="async"></a>
+   <div class="hero-only"><span class="eyebrow">Only on PortlandRealEstate.guide</span><p>You won't find these 18,334 low-rate assumable homes on Zillow, Redfin, or the MLS. This private off-market research database was built exclusively for PortlandRealEstate.guide.</p></div>
    <div class="hero-links"><a class="txt" href="#cash-gap">How the cash gap works</a></div>
   </div>
  </div>
@@ -506,10 +562,11 @@ footer b{color:#fff}
    <div class="phead"><h3>Payment assumptions</h3><p><span class="note-pill">Illustrative only, not a loan quote</span> Every card and the detail view update as you change these.</p></div>
    <div class="pgrid paygrid">
     <div class="f"><label for="a-cash">Your cash toward the gap</label><input id="a-cash" inputmode="numeric" value="$50,000"></div>
-    <div class="f"><label for="a-rate">2nd loan rate</label><input id="a-rate" inputmode="decimal" value="8.0%"></div>
-    <div class="f"><span class="fl" id="a-structure-l">2nd loan structure</span><div class="seg" role="group" aria-labelledby="a-structure-l" id="a-structure"><button aria-pressed="true" data-v="amort">Amortizing</button><button aria-pressed="false" data-v="io">Interest-only</button></div></div>
-    <div class="f"><label for="a-term">2nd loan term</label><select id="a-term"><option value="10">10 years</option><option value="15">15 years</option><option value="20">20 years</option><option value="30" selected>30 years</option></select></div>
+    <div class="f f-2nd"><label for="a-rate">2nd loan rate</label><input id="a-rate" inputmode="decimal" value="8.0%"></div>
+    <div class="f f-2nd"><span class="fl" id="a-structure-l">2nd loan structure</span><div class="seg" role="group" aria-labelledby="a-structure-l" id="a-structure"><button aria-pressed="true" data-v="amort">Amortizing</button><button aria-pressed="false" data-v="io">Interest-only</button></div></div>
+    <div class="f f-2nd"><label for="a-term">2nd loan term</label><select id="a-term"><option value="10">10 years</option><option value="15">15 years</option><option value="20">20 years</option><option value="30" selected>30 years</option></select></div>
    </div>
+   <div class="no2nd"><label for="a-no2nd"><input type="checkbox" id="a-no2nd"> None — no 2nd mortgage (cash covers the gap)</label><span class="no2nd-help">Hides homes whose estimated cash gap exceeds your cash down payment.</span></div>
   </div>
  </section>
 </div>
@@ -520,6 +577,7 @@ footer b{color:#fff}
   <div class="chips" id="chips"></div>
   <button class="btn btn-s btn-sm fbtn" id="m-filters" aria-expanded="false" aria-controls="filters">Filters <span class="badge" id="mf-n" hidden>0</span></button>
   <div class="sort"><label for="sort">Sort</label><select id="sort"><option value="rate">Lowest rate</option><option value="gap">Smallest cash gap</option><option value="pay">Lowest est. payment</option><option value="value">Lowest est. value</option><option value="value-d">Highest est. value</option><option value="share">Highest assumable share</option><option value="new">Newest mortgage</option></select></div>
+  <button class="btn btn-s btn-sm csbtn" type="button" id="cs-open-bar" aria-haspopup="dialog"><span class="cs-long">Custom search alerts</span><span class="cs-short">Custom alerts</span></button>
   <button class="btn btn-s btn-sm obtn" id="open-list"><span class="ol-long">My outreach list</span><span class="ol-short">My list</span> <span class="badge" id="list-n">0</span></button>
  </div>
 </div>
@@ -527,6 +585,8 @@ footer b{color:#fff}
 
 <div class="wrap">
  <div class="disclaimer" role="note"><div><b>Off-market research, not listings.</b> These homes are not for sale. Loan details come from public records and are estimates: values are county market values, balances are amortized from the recorded loan, and payments exclude HOA dues and FHA mortgage insurance. Assumptions need lender and servicer approval. We verify everything before any owner is contacted.</div></div>
+ <div class="grid" id="grid"></div>
+ <div class="more" id="more"></div>
  <aside class="cscta" id="custom-search-cta" aria-labelledby="cscta-h">
   <div>
    <span class="eyebrow">Custom search &amp; alerts</span>
@@ -535,8 +595,6 @@ footer b{color:#fff}
   </div>
   <button class="btn btn-p" type="button" id="cs-open">Build my custom search</button>
  </aside>
- <div class="grid" id="grid"></div>
- <div class="more" id="more"></div>
 </div>
 
 <section class="gapsec" id="cash-gap">
@@ -759,9 +817,9 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const fmt$=n=>n==null?'—':'$'+Math.round(n).toLocaleString('en-US');
 const fmtK=n=>n==null?'—':(n>=1e6?'$'+(n/1e6).toFixed(n>=1e7?0:2).replace(/\.?0+$/,'')+'M':'$'+Math.round(n/1000)+'k');
 const num=v=>{const x=parseFloat(String(v).replace(/[^0-9.]/g,''));return isNaN(x)?0:x};
-const PAGE=15,FIRST=14;
+const PAGE=15,FIRST=13;
 let D,N,C,idx=[],shown=FIRST,saved=new Set(JSON.parse(localStorage.getItem('alf-saved')||'[]')),current=null,unlockReq=new Set(),lead=JSON.parse(localStorage.getItem('alf-lead')||'null');
-const A={cash:50000,rate:8,io:false,term:30};
+const A={cash:50000,rate:8,io:false,term:30,no2:false};
 const F={};
 // payment math
 function pmt(P,ratePct,months){if(P<=0)return 0;const r=ratePct/1200;return r?P*r/(1-Math.pow(1+r,-months)):P/months}
@@ -770,7 +828,7 @@ function calc(i,cashOverride,priceOverride){
  const base=(C.pi[i]||0)+C.tax[i]/12+C.ins[i]/12;
  const gap=bal==null?null:Math.max(0,price-bal);
  const cash=Math.min(cashOverride!=null?cashOverride:A.cash,gap||0);
- const second=Math.max(0,(gap||0)-cash);
+ const second=A.no2?0:Math.max(0,(gap||0)-cash);
  const p2=A.io?second*A.rate/1200:pmt(second,A.rate,A.term*12);
  return{price,bal,base,gap,cash,second,p2,total:base+p2,pi:C.pi[i]||0,tax:C.tax[i]/12,ins:C.ins[i]/12};
 }
@@ -818,6 +876,7 @@ function run(){
   if(gap<1e12&&Math.max(0,C.value[i]-b)>gap)continue;
   if(share&&b/C.value[i]<share)continue;
   if(built&&!(C.yr[i]>=built))continue;
+  if(A.no2&&(C.bal[i]==null||Math.max(0,C.value[i]-C.bal[i])>A.cash))continue;
   out.push(i);
  }
  sortIdx(out);idx=out;shown=FIRST;
@@ -833,6 +892,7 @@ function sortIdx(a){
 function chips(){
  let n=0;const h=[];
  filterDefs.forEach(([id,k,lab,more])=>{if(F[k]){h.push('<button class="chip" data-clear="'+id+'" aria-label="Remove filter '+lab(F[k])+'">'+lab(F[k])+' <span aria-hidden="true">×</span></button>');if(more)n++}});
+ if(A.no2)h.unshift('<button class="chip chip-no2" data-clear-no2 aria-label="Remove filter No 2nd loan">No 2nd loan · Gap ≤ '+fmtK(A.cash)+' <span aria-hidden="true">×</span></button>');
  $('#chips').innerHTML=h.join('');
  const b=$('#more-n');b.hidden=!n;b.textContent=n;
  const tot=h.length, mb=$('#mf-n');mb.hidden=!tot;mb.textContent=tot;
@@ -853,13 +913,13 @@ function scene(i){
  return '<svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="130" fill="'+pal[0]+'"/><g transform="translate('+(-off)+',0)">'+houses+'</g><rect y="92" width="400" height="14" fill="'+pal[1]+'"/><rect y="104" width="400" height="26" fill="#8d9094"/><rect y="116" width="400" height="3" fill="#d9d2b0" opacity=".8"/></svg>';
 }
 function svLink(i){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.zip[i]+' '+city(i)+' OR residential streets');}
-function homesLink(i){return 'https://www.portlandrealestate.guide/property-search/results/?searchtype=1&city='+encodeURIComponent(city(i))+'&listtypeinclude=Residential';}
+function homesLink(i){const z=String(C.zip[i]||'');if(/^\d{5}$/.test(z))return 'https://www.portlandrealestate.guide/property-search/results/?searchtype=2&zip=%2F'+z+'%2F';if(/^\d{5}$/.test(z))return 'https://www.portlandrealestate.guide/zip/#zip-'+z;return 'https://www.portlandrealestate.guide/property-search/results/?searchtype=1&city='+encodeURIComponent(city(i))+'&listtypeinclude=Residential';}
 function preview(i){
  const unlocked=!!lead;
  return '<div class="prev'+(unlocked?' un':'')+'"><div class="scene">'+scene(i)+'</div><span class="pl">Private area preview · ~0.25 mi</span>'+
   (unlocked?'<a class="pb" href="'+svLink(i)+'" target="_blank" rel="noopener">'+pinSvg+'Explore nearby Street View (~0.25 mi)</a>':'<button class="pb" data-unlock="'+i+'">'+lockSvg+'Sign up to unlock</button>')+'</div>';
 }
-function homesA(i){return '<a class="homes" href="'+homesLink(i)+'" target="_blank" rel="noopener">Active homes in '+city(i)+'</a>';}
+function homesA(i){return '<a class="homes" href="'+homesLink(i)+'" target="_blank" rel="noopener">Active homes in this area</a>';}
 function card(i){
  const c=calc(i),on=saved.has(C.id[i]),low=c.gap!=null&&c.gap<=75000;
  return '<article class="card" data-i="'+i+'">'+preview(i)+
@@ -867,17 +927,20 @@ function card(i){
  '<span class="pid">'+C.id[i]+'</span><button class="heart" data-save="'+i+'" aria-pressed="'+on+'" aria-label="'+(on?'Remove from':'Save to')+' outreach list">'+heartSvg+'</button></div>'+
  '<div><h3>'+city(i)+', OR '+C.zip[i]+'</h3><div class="specs">'+specs(i)+'</div></div>'+
  '<div class="metrics"><div><span>Est. value</span><b>'+fmtK(c.price)+'</b></div><div><span>Loan balance</span><b>'+fmtK(c.bal)+'</b></div><div class="'+(low?'low':'')+'"><span>Est. cash gap</span><b>'+fmtK(c.gap)+'</b>'+(low?'<span class="lowtag">Low gap</span>':'')+'</div></div>'+
- '<div class="pay">'+(c.bal==null?'<em>Balance needs verification</em>':'Est. <b>'+fmt$(c.total)+'/mo</b> with gap loan<em>'+fmt$(c.base)+'/mo with the assumed loan only</em>')+'</div>'+
+ '<div class="pay">'+(c.bal==null?'<em>Balance needs verification</em>':A.no2?'Est. <b>'+fmt$(c.base)+'/mo</b> with the assumed loan only<em>No 2nd mortgage · cash covers the gap</em>':'Est. <b>'+fmt$(c.total)+'/mo</b> with gap loan<em>'+fmt$(c.base)+'/mo with the assumed loan only</em>')+'</div>'+
  homesA(i)+
  '<div class="cact"><button class="btn btn-p btn-sm" data-open="'+i+'">Payment &amp; details</button><button class="btn btn-s btn-sm" data-save="'+i+'" aria-pressed="'+on+'">'+(on?'Saved':'Save for outreach')+'</button></div>'+
  '</article>';
 }
 const GRID_CTA='<aside class="card gridcta" aria-label="From the PortlandRealEstate.guide blog"><a class="gc-media" href="https://www.portlandrealestate.guide/blog/2026-nextgen-homebuyer-report/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="https://assumable-loan-finder.portlandrealestate-guide.workers.dev/assets/blog-nextgen-homebuyer-report.jpg" alt="" width="998" height="569" loading="eager" decoding="async"></a><div class="gc-body"><span class="gc-kick">First-time buyers</span><h3>Think you need 20% down?</h3><p>What the 2026 NextGen Homebuyer Report reveals about first-time buyers, down payments and buying a home.</p><a class="btn btn-p gc-btn" href="https://www.portlandrealestate.guide/blog/2026-nextgen-homebuyer-report/" target="_blank" rel="noopener noreferrer">Read the 2026 report</a></div></aside>';
+const PROBATE_CTA='<aside class="card probcta" aria-label="Portland Probate Properties"><a class="pc-media" href="https://kevin-donahue-kzjc.lpcontent.net/7uEZTJ5b53" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><span class="pc-k">Off-market probate homes</span><span class="pc-t">Portland Probate<br>Properties</span><span class="pc-s">Early access to probate &amp; off-market opportunities</span></a><div class="pc-body"><span class="gc-kick">Portland Probate Properties</span><h3>Get access to off-market probate homes</h3><p>Probate and estate homes often sell before they reach the MLS. Request early access to off-market probate opportunities in the Portland area.</p><div class="pc-actions"><a class="btn btn-p" href="https://kevin-donahue-kzjc.lpcontent.net/7uEZTJ5b53" target="_blank" rel="noopener noreferrer">Explore Portland Probate Properties</a><a class="pc-alt" href="https://portlandprobateservice.com/" target="_blank" rel="noopener noreferrer">Portland Probate Service</a></div></div></aside>';
 function render(){
  const g=$('#grid');
  if(!idx.length){g.innerHTML='<div class="empty"><h3>No homes match these filters</h3><p>Try a higher max rate or value, or remove a filter above.</p><button class="btn btn-s btn-sm" id="reset2">Reset all filters</button></div>';$('#more').innerHTML='';return}
  const cards=idx.slice(0,shown).map(card);
- if(cards.length>=8)cards.splice(8,0,GRID_CTA);
+ const nh=idx.slice(0,shown).length;
+ if(nh>=5)cards.splice(5,0,GRID_CTA);
+ if(nh>=9)cards.splice(9,0,PROBATE_CTA);
  g.innerHTML=cards.join('');
  const end=Math.min(shown,idx.length);
  $('#more').innerHTML='<p>Showing 1–'+end.toLocaleString()+' of '+idx.length.toLocaleString()+'</p>'+(end<idx.length?'<button class="btn btn-s" id="loadmore">Show '+Math.min(PAGE,idx.length-end)+' more homes</button>':'');
@@ -895,14 +958,14 @@ let dCash=null,dPrice=null;
 function openProp(i){current=i;dCash=null;dPrice=null;drawerBody();drawerFoot();openD($('#d-prop'))}
 function drawerBody(){
  const i=current,c=calc(i,dCash,dPrice),share=c.bal==null?null:c.bal/C.value[i],cty=city(i);
- const area='https://www.portlandrealestate.guide/property-search/results/?searchtype=1&city='+encodeURIComponent(cty)+'&listtypeinclude=Residential';
+ const area=homesLink(i);
  const row=(a,b)=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>';
  $('#dp-body').innerHTML=
  '<div class="ctop"><span class="rate">'+C.rate[i].toFixed(2)+'% <small>'+L(i)+'</small></span>'+(C.myr[i]?'<span class="myr">'+C.myr[i]+' loan</span>':'')+'<span class="pid">'+C.id[i]+'</span></div>'+
  '<div class="dtitle">'+cty+', OR '+C.zip[i]+'</div><div class="specs">'+specs(i)+' · '+D.dicts.county[C.county[i]]+' County</div>'+
  '<dl class="dl">'+row('Bedrooms',C.beds[i]||'—')+row('Bathrooms',C.baths[i]||'—')+row('Living area',C.sqft[i]?C.sqft[i].toLocaleString()+' sq ft':'—')+row('Lot size',C.lot[i].toLocaleString()+' sq ft')+row('Year built',C.yr[i]||'—')+row('Loan type',L(i)+(C.term[i]<=200?' · 15-yr':' · 30-yr'))+row('Est. value',fmt$(C.value[i]))+row('Assumable balance',fmt$(c.bal))+row('Assumable share',share==null?'—':Math.round(share*100)+'%')+row('2025 property tax',fmt$(C.tax[i])+'/yr')+'</dl>'+
  '<div style="margin:14px -22px 0;position:relative">'+preview(i).replace('class="prev','style="margin:0" class="prev"')+'</div>'+
- '<p style="margin:14px 0 0;font-size:15px"><a class="arealink" href="'+area+'" target="_blank" rel="noopener">Active homes in '+cty+'</a></p>'+
+ '<p style="margin:14px 0 0;font-size:15px"><a class="arealink" href="'+area+'" target="_blank" rel="noopener">Active homes in this area</a></p>'+
  '<div class="sec"><h3>Monthly payment breakdown</h3><p class="sub">Illustrative only, not a loan quote. 2nd loan: '+A.rate.toFixed(2)+'%, '+(A.io?'interest-only':'amortizing')+', '+A.term+' years. Change these under Payment assumptions.</p>'+
  '<div class="scen"><div class="sc"><h4>1 · Assumable loan only</h4>'+
  '<div class="row"><span>Principal &amp; interest</span><span>'+fmt$(c.pi)+'</span></div><div class="row"><span>Property tax</span><span>'+fmt$(c.tax)+'</span></div><div class="row"><span>Est. insurance</span><span>'+fmt$(c.ins)+'</span></div>'+
@@ -983,15 +1046,17 @@ function bind(){
  $('#sort').addEventListener('change',()=>{sortIdx(idx);shown=FIRST;render()});
  const tog=(b,p)=>{const o=!$(p).classList.contains('open');$(p).classList.toggle('open',o);$(b).setAttribute('aria-expanded',o);$(b).setAttribute('aria-pressed',o)};
  $('#t-more').onclick=()=>tog('#t-more','#p-more');$('#t-pay').onclick=()=>tog('#t-pay','#p-pay');
- const reset=()=>{filterDefs.forEach(([id])=>$('#'+id).value='');run()};
+ const reset=()=>{filterDefs.forEach(([id])=>$('#'+id).value='');if(A.no2){A.no2=false;$('#a-no2nd').checked=false;$('#p-pay .paygrid').classList.remove('is-no2nd');['#a-rate','#a-term'].forEach(id=>{$(id).disabled=false});$$('#a-structure button').forEach(b=>{b.disabled=false})}run()};
  $('#reset').onclick=reset;
- const assume=()=>{A.cash=num($('#a-cash').value);A.rate=num($('#a-rate').value);A.term=+$('#a-term').value;rerender()};
+ const assume=()=>{A.cash=num($('#a-cash').value);A.rate=num($('#a-rate').value);A.term=+$('#a-term').value;if(A.no2)run();else rerender()};
+ const setNo2=(on)=>{A.no2=on;$('#a-no2nd').checked=on;const pg=$('#p-pay .paygrid');pg.classList.toggle('is-no2nd',on);['#a-rate','#a-term'].forEach(id=>{$(id).disabled=on});$$('#a-structure button').forEach(b=>{b.disabled=on});run()};
+ $('#a-no2nd').addEventListener('change',e=>setNo2(e.target.checked));
  $('#a-cash').addEventListener('input',assume);$('#a-rate').addEventListener('input',assume);$('#a-term').addEventListener('change',assume);
  $('#a-cash').addEventListener('blur',()=>$('#a-cash').value=fmt$(A.cash));$('#a-rate').addEventListener('blur',()=>$('#a-rate').value=A.rate.toFixed(2).replace(/0$/,'')+'%');
  $$('#a-structure button').forEach(b=>b.onclick=()=>{A.io=b.dataset.v==='io';$$('#a-structure button').forEach(x=>x.setAttribute('aria-pressed',x===b));rerender()});
  document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-save],[data-open],[data-clear],[data-close],[data-unsave],[data-unlock],[data-close-modal],[data-close-seller],[data-close-cs],[data-seller],#cs-open,#loadmore,#reset2,#open-list,#dp-golist,#scrim');if(!t)return;
-  if(t.id==='cs-open')return openCS();
+  const t=e.target.closest('[data-save],[data-open],[data-clear],[data-close],[data-unsave],[data-unlock],[data-close-modal],[data-close-seller],[data-close-cs],[data-clear-no2],[data-seller],#cs-open,#cs-open-bar,#loadmore,#reset2,#open-list,#dp-golist,#scrim');if(!t)return;
+  if(t.id==='cs-open'||t.id==='cs-open-bar')return openCS();
   if(t.hasAttribute('data-close-cs'))return closeCS();
   if(t.hasAttribute('data-seller'))return openSeller(t.getAttribute('data-seller'));
   if(t.hasAttribute('data-unlock'))return openUnlock(t.getAttribute('data-unlock'));
@@ -1002,6 +1067,7 @@ function bind(){
   if(t.dataset.save!=null)return toggleSave(+t.dataset.save);
   if(t.dataset.open!=null)return openProp(+t.dataset.open);
   if(t.dataset.unsave!=null){toggleSave(+t.dataset.unsave);return}
+  if(t.hasAttribute('data-clear-no2')){setNo2(false);return}
   if(t.dataset.clear){$('#'+t.dataset.clear).value='';return run()}
   if(t.id==='loadmore'){shown+=PAGE;render();return}
   if(t.id==='reset2')return reset();
