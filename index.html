@@ -257,7 +257,7 @@ footer b{color:#fff}
  .hero{padding:32px 0 28px}.hero h1{font-size:clamp(32px,8.6vw,38px)}.hero-lead{font-size:16px}
  .stats{grid-template-columns:repeat(2,1fr);flex-basis:100%}.stat b{font-size:24px}
  .hero-row{margin-top:22px;gap:18px}
- .steps ol{grid-template-columns:1fr;gap:10px;padding:16px}
+ .steps ol{grid-template-columns:1fr;gap:16px}
  .filters{margin-top:18px;padding:16px;border-radius:14px}
  .frow{grid-template-columns:1fr 1fr;gap:12px}.frow .f:first-child{grid-column:1/-1}
  .pgrid,.pgrid.paygrid{grid-template-columns:1fr 1fr}
@@ -388,6 +388,36 @@ footer b{color:#fff}
 .dhead-logo .x{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
 .dhead-logo .x:hover{background:rgba(255,255,255,.12);border-color:#fff}
 .dhead-logo .x:focus-visible{outline:3px solid var(--li);outline-offset:2px}
+
+/* How it works: instructional steps band */
+.steps{background:#f4f7f9;border-bottom:1px solid var(--ln);padding:44px 0 46px}
+.steps .wrap{max-width:1240px}
+.steps-head{text-align:center;max-width:780px;margin:0 auto 30px}
+.steps-head .eyebrow{color:#5e8a00;display:block;margin-bottom:10px}
+.steps-head h2{font:500 32px/1.2 Montserrat,Arial,sans-serif;color:var(--dn);letter-spacing:-.02em;margin:0 0 12px}
+.steps-head p{margin:0;font:400 17px/1.6 Nunito,Arial,sans-serif;color:#4a5760}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:none}
+.steps li{position:relative;display:flex;flex-direction:column;gap:0;background:#fff;border:1px solid var(--ln);border-radius:16px;padding:28px 26px 26px;box-shadow:0 1px 2px rgba(23,50,63,.04),0 8px 24px rgba(23,50,63,.05);overflow:hidden;font-size:16px;line-height:1.6}
+.steps li::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--li)}
+.steps li i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;background:var(--dn);color:var(--li);border:0;font:500 20px/1 Montserrat,Arial,sans-serif;font-style:normal;margin-bottom:18px;letter-spacing:.02em}
+.steps li h3{font:500 20px/1.3 Montserrat,Arial,sans-serif;color:var(--dn);letter-spacing:-.01em;margin:0 0 10px}
+.steps li p{margin:0;color:#3f4b53}
+.steps li p b{font-weight:700;color:var(--dn)}
+.steps-foot{display:flex;justify-content:center;margin-top:28px}
+.steps-foot a{display:inline-flex;align-items:center;gap:8px;font:600 16px/1.25 Nunito,Arial,sans-serif;color:var(--dn);text-decoration:none;border-bottom:2px solid var(--li);padding-bottom:2px}
+.steps-foot a:hover{color:var(--nv)}
+@media (max-width:900px){.steps ol{grid-template-columns:1fr;gap:16px}.steps li{padding:24px 22px 22px}}
+@media (max-width:760px){
+ .steps{padding:32px 0 34px}
+ .steps-head{margin-bottom:22px}
+ .steps-head h2{font-size:26px}
+ .steps-head p{font-size:16px}
+ .steps li{display:grid;grid-template-columns:44px 1fr;column-gap:14px;padding:22px 18px 20px}
+ .steps li i{width:44px;height:44px;border-radius:12px;font-size:17px;margin-bottom:0;grid-row:1/3}
+ .steps li h3{font-size:18px;align-self:center;margin:0 0 8px}
+ .steps li p{grid-column:2;font-size:15.5px}
+ .steps-foot{margin-top:22px}
+}
 </style>
 </head>
 <body>
@@ -407,11 +437,21 @@ footer b{color:#fff}
   </div>
  </div>
 </header>
-<nav class="steps" aria-label="How it works"><ol>
- <li><i>1</i><div><strong>Filter by rate and budget</strong>Start with location, rate and price. Open more filters only if you need them.</div></li>
- <li><i>2</i><div><strong>Shortlist homes you like</strong>Tap the heart to save a home to your outreach list.</div></li>
- <li><i>3</i><div><strong>We confirm and contact owners</strong>We verify the loan, send you a screenshot to approve, then reach out.</div></li>
-</ol></nav>
+<section class="steps" aria-labelledby="steps-h">
+ <div class="wrap">
+  <div class="steps-head">
+   <span class="eyebrow">How it works</span>
+   <h2 id="steps-h">How to use the Assumable Loan Finder</h2>
+   <p>These are off-market homes whose owners carry low-rate FHA, VA or USDA loans, not active MLS listings. Shortlist the ones you like, and our team handles the outreach to the homeowners.</p>
+  </div>
+  <ol>
+   <li><i aria-hidden="true">01</i><h3>Filter by rate, price and location</h3><p>Narrow the 18,334 Portland-area homes by city or ZIP, max interest rate, estimated value, loan type (FHA, VA, USDA) or beds. Open <b>More filters</b> for details like the cash gap, or <b>Payment assumptions</b> to match your monthly budget.</p></li>
+   <li><i aria-hidden="true">02</i><h3>Compare payments and shortlist favorites</h3><p>Click <b>Payment &amp; details</b> on any home to see the estimated monthly payment with and without a second loan, and unlock the nearby area preview. Tap the heart to add homes you like to your outreach list.</p></li>
+   <li><i aria-hidden="true">03</i><h3>We verify the loan and contact owners</h3><p>Submit your shortlist from <b>My outreach list</b>. We confirm the assumable loan terms, send you a preview to approve, and handle direct outreach to the homeowner on your behalf.</p></li>
+  </ol>
+  <div class="steps-foot"><a href="#filters">Start filtering homes</a></div>
+ </div>
+</section>
 
 <main>
 <div class="stick" id="stick">
