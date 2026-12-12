@@ -248,6 +248,21 @@ a{color:var(--nv)}
 .dc .src a:hover{color:#5e8a00}
 .dnote{margin:16px 22px 20px;background:#fff;border:1px solid var(--ln);border-left:4px solid var(--sa);border-radius:10px;padding:12px 16px;font-size:14.5px;line-height:1.6}
 .dnote b{color:var(--dn)}
+/* DPA help CTA */
+.dcta{margin:0 22px 22px;background:var(--dn);border-left:6px solid var(--li);border-radius:14px;padding:26px 28px 28px;color:#fff}
+.dcta h3{font:500 24px/1.25 Montserrat,Arial,sans-serif;color:#fff;letter-spacing:-.015em;margin:0 0 10px}
+.dcta p{margin:0 0 20px;max-width:68ch;font:400 16px/1.6 Nunito,Arial,sans-serif;color:rgba(255,255,255,.9)}
+.dcta-btns{display:flex;flex-wrap:wrap;gap:12px}
+@media (min-width:900px){.dcta{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:center}.dcta-txt p{margin-bottom:0}.dcta-btns{flex-direction:column;width:330px}}
+.dcta .btn{white-space:normal;text-align:center}
+.dcta .btn-p{box-shadow:none}
+.dcta .btn-p:hover{background:#fff;color:var(--dn);border-color:#fff}
+.dcta .btn-o{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+.dcta .btn-o:hover{background:#fff;color:var(--dn);border-color:#fff}
+.dcta .btn-o:focus-visible,.dcta .btn-p:focus-visible{box-shadow:0 0 0 3px var(--li)}
+@media (max-width:767px){.dcta{padding:22px 16px 22px 18px}.dcta h3{font-size:21px}.dcta-btns{flex-direction:column}.dcta .btn{width:100%;font-size:15px;padding:10px 8px}}
+.f textarea,.form .f textarea{font-family:Nunito,Arial,sans-serif}
+.dh-req{color:#b5452f;font-weight:700}
 @media (max-width:1000px){.dgrid{grid-template-columns:1fr}}
 footer{background:var(--dn);color:rgba(255,255,255,.82);font-size:13px;line-height:1.6;padding:28px 0}
 footer b{color:#fff}
@@ -684,6 +699,16 @@ footer b{color:#fff}
     </div>
    </div>
    <div class="dnote"><b>Using assistance with an assumable loan:</b> OHCS Flex Lending requires an OHCS first mortgage, and Portland DPAL requires a participating first-mortgage lender. Before counting on assistance behind an assumed FHA or VA loan, we check with the Portland Housing Bureau or the local nonprofit. We can also compare it side by side as a lower-cash alternative.</div>
+   <div class="dcta" id="dpa-help-cta">
+    <div class="dcta-txt">
+    <h3>Not sure which programs you qualify for?</h3>
+    <p>Kevin walks Portland-area buyers through how Portland DPAL, OHCS statewide DPA and Flex Lending, and DevNW work. He helps sort out which programs fit your county, income, and loan strategy, including whether pairing assistance with an assumable mortgage, or comparing the two, makes sense for you.</p>
+    </div>
+    <div class="dcta-btns">
+     <button class="btn btn-p" type="button" data-dpa-help>Get Kevin's help sorting programs</button>
+     <a class="btn btn-o" id="dpa-help-call" href="https://calendly.com/portlandrealestate-info/30min" target="_blank" rel="noopener noreferrer">Schedule a quick call</a>
+    </div>
+   </div>
    </div>
    <div class="dpa-overlay"><div class="lockcard">
     <span class="lk" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
@@ -843,6 +868,27 @@ footer b{color:#fff}
   </form>
   <div class="form-consent-wrap"><p class="form-consent">By proceeding, you expressly consent to receive texts at the number you provided, including marketing, from eXp Realty LLC about real estate related matters, but not as a condition of purchase. Message frequency varies. You can text Help for help and Stop to cancel. You also agree to our <a href="https://www.portlandrealestate.guide/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a> and to our <a href="https://www.portlandrealestate.guide/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a> regarding the information relating to you. Message and data rates may apply.</p>
 <p class="form-consent">Additionally, <strong>you expressly</strong> consent to receiving calls at the number you provided, including marketing by auto-dialer, pre-recorded or artificial voice, and email, from eXp Realty LLC about real estate related matters, but not as a condition of purchase. This consent applies even if you are on a corporate, state or national Do Not Call list. Messages may be processed by an automated system.</p></div>
+ </div>
+</div>
+
+<div class="modal" id="m-dpa-help" role="dialog" aria-modal="true" aria-labelledby="dh-h" aria-hidden="true">
+ <div class="mhead brand-head"><img class="bh-logo" src="/assets/pre-exp-lockup-light.png" alt="PortlandRealEstate.guide | eXp Realty" width="562" height="142" decoding="async"><h2 id="dh-h">Get help sorting programs</h2><button class="x" data-close-dh aria-label="Close">×</button></div>
+ <div class="mbody">
+  <div class="dh-form-wrap">
+  <p>Tell Kevin a little about your situation. He will explain Portland DPAL, OHCS down payment assistance and Flex Lending, and DevNW, and help you sort out which programs you may qualify for.</p>
+  <form class="form" id="dhform" novalidate>
+   <div class="f full"><label for="dh-name">Full name <span class="dh-req" aria-hidden="true">*</span></label><input id="dh-name" required aria-required="true" autocomplete="name"></div>
+   <div class="f"><label for="dh-email">Email <span class="dh-req" aria-hidden="true">*</span></label><input id="dh-email" type="email" required aria-required="true" autocomplete="email"></div>
+   <div class="f"><label for="dh-phone">Phone <span class="dh-req" aria-hidden="true">*</span></label><input id="dh-phone" type="tel" required aria-required="true" autocomplete="tel"></div>
+   <div class="f full"><label for="dh-county">Target area (optional)</label><select id="dh-county"><option value="">Select an area</option><option>Portland city limits</option><option>Multnomah County</option><option>Clackamas County</option><option>Washington County</option><option>Other Oregon</option></select></div>
+   <div class="f full"><label for="dh-note">Anything we should know? (optional)</label><textarea id="dh-note" maxlength="1500" placeholder="First-time buyer, veteran, rough price range, or questions"></textarea></div>
+   <p class="full" id="dh-err" style="margin:0;color:#b5452f;font-size:14px" hidden></p>
+   <div class="full"><button class="btn btn-p" type="submit" style="width:100%">Send my request</button></div>
+  </form>
+  <div class="form-consent-wrap"><p class="form-consent">By proceeding, you expressly consent to receive texts at the number you provided, including marketing, from eXp Realty LLC about real estate related matters, but not as a condition of purchase. Message frequency varies. You can text Help for help and Stop to cancel. You also agree to our <a href="https://www.portlandrealestate.guide/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a> and to our <a href="https://www.portlandrealestate.guide/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a> regarding the information relating to you. Message and data rates may apply.</p>
+<p class="form-consent">Additionally, <strong>you expressly</strong> consent to receiving calls at the number you provided, including marketing by auto-dialer, pre-recorded or artificial voice, and email, from eXp Realty LLC about real estate related matters, but not as a condition of purchase. This consent applies even if you are on a corporate, state or national Do Not Call list. Messages may be processed by an automated system.</p></div>
+  </div>
+  <div class="ok-state" hidden><div class="tick">✓</div><h3>Thanks, your request is in</h3><p>Kevin will reach out to walk you through the programs and help you sort out what you qualify for.</p><button class="btn btn-s" type="button" data-close-dh>Close</button></div>
  </div>
 </div>
 
@@ -1060,6 +1106,9 @@ function closeCS(){
 let sellerFocus=null;
 function openSeller(kind){sellerFocus=document.activeElement;const m=$('#m-seller-'+kind);m.querySelector('.seller-form-wrap').hidden=false;m.querySelector('.ok-state').hidden=true;m.querySelector('form').reset();m.querySelector('[id$="-err"]').hidden=true;m.classList.add('on');m.setAttribute('aria-hidden','false');$('#scrim').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>{const f=m.querySelector('input');if(f)f.focus()},60)}
 function closeSeller(){const open=$$('.modal.on').filter(m=>m.id.indexOf('m-seller-')===0);if(!open.length)return false;open.forEach(m=>{m.classList.remove('on');m.setAttribute('aria-hidden','true')});if(!$$('.drawer.on').length&&!$('#m-unlock').classList.contains('on')){$('#scrim').classList.remove('on');document.body.style.overflow=''}if(sellerFocus)sellerFocus.focus();return true}
+let dhFocus=null;
+function openDH(){dhFocus=document.activeElement;const m=$('#m-dpa-help');m.querySelector('.dh-form-wrap').hidden=false;m.querySelector('.ok-state').hidden=true;$('#dhform').reset();$('#dh-err').hidden=true;if(lead){if(lead.name)$('#dh-name').value=lead.name;if(lead.email)$('#dh-email').value=lead.email;if(lead.phone)$('#dh-phone').value=lead.phone}m.classList.add('on');m.setAttribute('aria-hidden','false');$('#scrim').classList.add('on');document.body.style.overflow='hidden';ev('dpa_help_open');setTimeout(()=>{const f=[$('#dh-name'),$('#dh-email'),$('#dh-phone')].find(x=>!x.value)||$('#dh-note');f.focus()},60)}
+function closeDH(){const m=$('#m-dpa-help');if(!m.classList.contains('on'))return false;m.classList.remove('on');m.setAttribute('aria-hidden','true');if(!$$('.drawer.on').length&&!$('#m-unlock').classList.contains('on')&&!$$('.modal.on').length){$('#scrim').classList.remove('on');document.body.style.overflow=''}if(dhFocus&&dhFocus.focus)dhFocus.focus();return true}
 let unlockFocus=null;
 const LEAD_URL='https://assumable-loan-finder.portlandrealestate-guide.workers.dev/api/lead';
 function ev(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{})}catch(e){}}
@@ -1092,14 +1141,16 @@ function bind(){
  $('#a-cash').addEventListener('blur',()=>$('#a-cash').value=fmt$(A.cash));$('#a-rate').addEventListener('blur',()=>$('#a-rate').value=A.rate.toFixed(2).replace(/0$/,'')+'%');
  $$('#a-structure button').forEach(b=>b.onclick=()=>{A.io=b.dataset.v==='io';$$('#a-structure button').forEach(x=>x.setAttribute('aria-pressed',x===b));rerender()});
  document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-save],[data-open],[data-clear],[data-close],[data-unsave],[data-unlock],[data-close-modal],[data-close-seller],[data-close-cs],[data-clear-no2],[data-seller],#cs-open,#cs-open-bar,#loadmore,#reset2,#open-list,#dp-golist,#scrim');if(!t)return;
+  const t=e.target.closest('[data-save],[data-open],[data-clear],[data-close],[data-unsave],[data-unlock],[data-close-modal],[data-close-seller],[data-close-cs],[data-dpa-help],[data-close-dh],[data-clear-no2],[data-seller],#cs-open,#cs-open-bar,#loadmore,#reset2,#open-list,#dp-golist,#scrim');if(!t)return;
   if(t.id==='cs-open'||t.id==='cs-open-bar')return openCS();
   if(t.hasAttribute('data-close-cs'))return closeCS();
+  if(t.hasAttribute('data-dpa-help'))return openDH();
+  if(t.hasAttribute('data-close-dh'))return closeDH();
   if(t.hasAttribute('data-seller'))return openSeller(t.getAttribute('data-seller'));
   if(t.hasAttribute('data-unlock'))return openUnlock(t.getAttribute('data-unlock'));
   if(t.hasAttribute('data-close-seller'))return closeSeller();
   if(t.hasAttribute('data-close-modal'))return closeUnlock();
-  if(t.id==='scrim'){if(closeCS())return;if(closeSeller())return;if(closeUnlock())return;return closeD()}
+  if(t.id==='scrim'){if(closeDH())return;if(closeCS())return;if(closeSeller())return;if(closeUnlock())return;return closeD()}
   if(t.hasAttribute('data-close'))return closeD();
   if(t.dataset.save!=null)return toggleSave(+t.dataset.save);
   if(t.dataset.open!=null)return openProp(+t.dataset.open);
@@ -1124,6 +1175,15 @@ function bind(){
    sendLead({type:'custom_search_alert',name,email,phone,alerts,criteria:v('#cs-criteria'),activeFilters:csActiveFilters()});
    ev('custom_search_submit',{alert_count:alerts.length});
    const m=$('#custom-search-modal');m.querySelector('.cs-form-wrap').hidden=true;m.querySelector('.ok-state').hidden=false;return}
+  if(e.target.id==='dhform'){e.preventDefault();
+   const v=id=>$(id).value.trim();const name=v('#dh-name'),email=v('#dh-email'),phone=v('#dh-phone'),county=v('#dh-county'),note=v('#dh-note'),err=$('#dh-err');
+   let problem='';
+   if(!name)problem='Please add your full name.';else if(!/^\S+@\S+\.\S+$/.test(email))problem='Please add a valid email.';else if(!phone)problem='Please add your phone number so Kevin can reach you.';else if(phone.replace(/\D/g,'').length<10)problem='Please check the phone number.';
+   if(problem){err.hidden=false;err.textContent=problem;return}
+   err.hidden=true;
+   sendLead({type:'dpa_help',name,email,phone,county,message:note});
+   ev('dpa_help_submit',{county:county||'none'});
+   const m=$('#m-dpa-help');m.querySelector('.dh-form-wrap').hidden=true;m.querySelector('.ok-state').hidden=false;return}
   if(e.target.id==='siform'||e.target.id==='soform'){e.preventDefault();
    const inq=e.target.id==='siform',pre=inq?'#si-':'#so-',err=$(pre+'err'),m=$('#m-seller-'+(inq?'inquiry':'optout'));
    const v=id=>{const el=$(id);return el?el.value.trim():''};
@@ -1151,7 +1211,7 @@ function bind(){
   const payload={name,email,phone:$('#o-phone').value.trim(),plan:$('#o-plan').value,note:$('#o-note').value.trim(),ids:[...saved],submittedAt:new Date().toISOString()};
   if(lead)payload.signupSource='street-view-unlock';
   window.__lastOutreach=payload;sendLead({type:'outreach',name,email,phone:payload.phone,plan:payload.plan,note:payload.note,ids:payload.ids,homes:payload.ids.map(id=>{const i=C.id.indexOf(id);return i<0?null:{id,city:city(i),zip:C.zip[i],rate:C.rate[i],loanType:L(i)}}).filter(Boolean)});ev('outreach_submit',{property_count:payload.ids.length,plan:payload.plan});renderList(payload)});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(closeCS())return;if(closeSeller())return;closeD()}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(closeDH())return;if(closeCS())return;if(closeSeller())return;closeD()}});
 }
 function rerender(){if(['pay'].includes($('#sort').value))sortIdx(idx);render();if(current!=null&&$('#d-prop').classList.contains('on')){dCash=null;drawerBody()}if($('#d-list').classList.contains('on'))renderList()}
 })();
