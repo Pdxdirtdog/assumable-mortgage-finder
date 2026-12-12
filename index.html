@@ -236,15 +236,7 @@ a{color:var(--nv)}
 .st p{margin:0;font-size:15px;line-height:1.6}
 .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 /* Oregon DPA details */
-.dpa{margin-top:22px;background:var(--bg);border:1px solid var(--ln);border-radius:14px}
-.dpa>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-radius:14px;font:600 17px/1.4 Nunito,sans-serif;color:var(--nv)}
-.dpa>summary::-webkit-details-marker{display:none}
-.dpa>summary:hover{color:var(--dn)}
-.dpa>summary:focus-visible{outline:3px solid var(--nv);outline-offset:2px}
-.dpa>summary .pm{flex:none;width:32px;height:32px;border-radius:10px;border:1px solid var(--ln2);background:#fff;display:inline-flex;align-items:center;justify-content:center;font:400 22px/1 Nunito,sans-serif;color:var(--sa)}
-.dpa>summary .pm::before{content:"+"}
-.dpa[open]>summary .pm::before{content:"\2212"}
-.dpa[open]>summary{border-bottom:1px solid var(--ln);border-radius:14px 14px 0 0}
+.dpa{margin-top:22px;overflow:hidden;background:var(--bg);border:1px solid var(--ln);border-radius:14px}
 .dpa .sub-t{display:block;font:400 14px/1.5 Nunito,sans-serif;color:var(--mu);margin-top:2px}
 .dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:20px 22px 0}
 .dc{background:#fff;border:1px solid var(--ln);border-top:4px solid var(--li);border-radius:12px;padding:16px 16px 14px;display:flex;flex-direction:column}
@@ -279,7 +271,6 @@ footer b{color:#fff}
  .unlock{flex-direction:column;align-items:stretch}
  .prev{height:112px}
  .eqrow{grid-template-columns:1fr;gap:6px}.eqrow .op{font-size:22px}
- .dpa>summary{padding:16px;font-size:16px}.dgrid{padding:16px 16px 0}.dnote{margin:14px 16px 16px}
  .strat{grid-template-columns:1fr}.gapsec h2{font-size:26px}.gapsec{padding:40px 0}
  .ctas .btn{flex:1}
  .ftoggles .btn{padding:8px 10px;font-size:15px;min-width:0;white-space:normal}
@@ -357,6 +348,44 @@ footer b{color:#fff}
 .faq details[open] summary::after{content:"\2212"}
 .faq summary:focus-visible{outline:3px solid var(--li);outline-offset:-3px}
 .faq .fa{padding:0 18px 16px;color:var(--ch);font-size:15.5px;line-height:1.6;max-width:780px}
+
+/* Inline blog CTA card in results grid */
+.gridcta{padding:0;gap:0;overflow:hidden;border-radius:12px;background:#fff}
+.gridcta .gc-media{display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#f4f4f0}
+.gridcta .gc-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.gridcta .gc-body{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px;flex:1}
+.gridcta .gc-kick{font:700 12px/1.2 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5e8a00}
+.gridcta h3{font:500 22px/1.25 Montserrat,sans-serif;color:var(--dn);letter-spacing:-.015em;margin:0}
+.gridcta p{margin:0;font-size:15px;line-height:1.5;color:var(--ch)}
+.gridcta .gc-btn{margin-top:auto;width:100%}
+.gridcta .gc-body .gc-btn{margin-top:auto}
+
+/* Drawer header logo */
+.dhead-logo{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.dhead-logo h2{min-width:0}
+.dhead-logo .x{justify-self:end}
+.dh-logo{display:block;height:40px;width:auto;justify-self:center}
+@media (max-width:420px){.dh-logo{height:31px}.dhead-logo{gap:8px;padding-left:16px;padding-right:16px}.dhead-logo h2{font-size:18px}}
+/* Homeowner / seller mailer response */
+.seller{padding:0 0 56px}
+.seller-card{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:30px 32px;display:grid;grid-template-columns:1fr auto;gap:24px 32px;align-items:center;box-shadow:0 1px 2px rgba(23,50,63,.04)}
+.seller-card .eyebrow{color:#5e8a00}
+.seller-card h2{font-size:26px;line-height:1.25;margin-top:6px}
+.seller-card p{margin:8px 0 0;color:var(--mu);max-width:640px;line-height:1.6}
+.seller-actions{display:flex;flex-direction:column;gap:10px;min-width:290px}
+.seller-actions .btn{width:100%}
+.modal .ok-state{text-align:center;padding:14px 4px 4px}
+.modal .ok-state .tick{width:52px;height:52px;border-radius:50%;background:#eef7d6;color:#4f7500;display:inline-flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:12px}
+.modal .ok-state h3{font-size:21px;margin-bottom:6px}
+.modal .ok-state p{margin:0 0 18px;color:var(--ch)}
+@media (max-width:900px){.seller-card{grid-template-columns:1fr}.seller-actions{min-width:0}}
+@media (max-width:767px){.seller{padding:0 0 40px}.seller-card{padding:22px 18px}.seller-card h2{font-size:22px}}
+/* Navy drawer header so the white logo letters read clearly */
+.dhead-logo{background:var(--dn);border-bottom:1px solid rgba(255,255,255,.12)}
+.dhead-logo h2{color:#fff}
+.dhead-logo .x{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+.dhead-logo .x:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.dhead-logo .x:focus-visible{outline:3px solid var(--li);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -460,8 +489,7 @@ footer b{color:#fff}
    <div class="st"><h3>Use existing equity</h3><p>Tap equity in a home you own now, through a HELOC or the sale proceeds, to fund the gap.</p></div>
    <div class="st"><h3>Oregon down-payment assistance</h3><p>Three verified 2026 Oregon &amp; Portland programs offer up to $80k–$100k inside Portland, up to $60k statewide, plus local shared-appreciation help. Eligible buyers can get 0% interest and $0 monthly payments.</p></div>
   </div>
-  <details class="dpa" id="dpa-details">
-   <summary><span>See 2026 Oregon &amp; Portland assistance details<span class="sub-t">Three verified 2026 programs for eligible buyers</span></span><span class="pm" aria-hidden="true"></span></summary>
+  <div class="dpa dpa-panel" id="dpa-details">
    <div class="dpa-teaser">
     <h3>Three verified 2026 Oregon &amp; Portland programs</h3>
     <div class="tbadges"><span>Up to $80k–$100k inside Portland</span><span>Up to $60k statewide</span><span>Local shared-appreciation assistance</span><span>0% interest and $0 monthly payments for eligible buyers</span><span>How assistance pairs with assumable loans</span></div>
@@ -507,7 +535,7 @@ footer b{color:#fff}
     <span class="fine">Free. One sign-up unlocks this guide and the Street View previews.</span>
    </div></div>
    </div>
-  </details>
+  </div>
   <div class="faq" id="faq"><h3>Common questions</h3>
    <details><summary>What is an assumable mortgage?</summary><div class="fa">An assumable mortgage lets a qualified buyer take over the seller's existing loan, keeping its original interest rate and remaining balance instead of getting a new loan at today's rates. The lender must approve the buyer.</div></details>
    <details><summary>Which loans can be assumed?</summary><div class="fa">FHA, VA and USDA loans are generally assumable with lender approval. Most conventional loans have a due-on-sale clause and cannot be assumed. VA entitlement rules apply to VA loans.</div></details>
@@ -527,7 +555,7 @@ footer b{color:#fff}
  <div class="wrap">
   <div class="eyebrow">From the PortlandRealEstate.guide blog</div>
   <h2 id="bs-h">Helpful guides for buyers</h2>
-  <p class="bs-lead">More on lenders, first-time buying and what to check before you buy.</p>
+  <p class="bs-lead">More on lenders, home values and what to check before you buy.</p>
   <div class="bs-grid">
    <a class="bs-card" href="https://www.portlandrealestate.guide/blog/types-of-mortgage-lenders-portland/" target="_blank" rel="noopener noreferrer">
     <img class="bs-img" src="https://assets.site-static.com/blogphotos/7740/49198-lt26-card-dark-v4-1126.jpg" alt="Mortgage lender thumbnail: Bank, credit union, broker or retail lender" width="1200" height="675" loading="lazy" decoding="async">
@@ -537,9 +565,9 @@ footer b{color:#fff}
     <img class="bs-img" src="https://assets.site-static.com/blogphotos/7740/35969-35969-newcon26-thumb-v2-nofade-1208-1200x630.jpg" alt="Portland metro new construction thumbnail" width="1200" height="630" loading="lazy" decoding="async">
     <span class="bs-body"><span class="bs-tag">New construction</span><h3>Portland metro new construction: towns, costs &amp; fees</h3><p>Where new homes are being built around Portland, and how they compare with resale homes.</p><span class="bs-more">Read the guide</span></span>
    </a>
-   <a class="bs-card" href="https://www.portlandrealestate.guide/blog/2026-nextgen-homebuyer-report/" target="_blank" rel="noopener noreferrer">
-    <img class="bs-img" src="https://assumable-loan-finder.portlandrealestate-guide.workers.dev/assets/blog-nextgen-homebuyer-report.jpg" alt="2026 NextGen homebuyer report thumbnail: Think you need 20% down?" width="1200" height="675" loading="lazy" decoding="async">
-    <span class="bs-body"><span class="bs-tag">First-time buyers</span><h3>What the 2026 NextGen homebuyer report reveals about today's first-time buyers</h3><p>What today's first-time buyers should know about down payments and buying.</p><span class="bs-more">Read the guide</span></span>
+   <a class="bs-card" href="https://www.portlandrealestate.guide/blog/zestimate-accuracy-portland-home-values/" target="_blank" rel="noopener noreferrer">
+    <img class="bs-img" src="https://assets.site-static.com/blogphotos/7740/43613-43613-zestimate-thumb-e4-1202.jpg" alt="How accurate is a Zestimate thumbnail" width="1200" height="630" loading="lazy" decoding="async">
+    <span class="bs-body"><span class="bs-tag">Home values</span><h3>How accurate is a Zestimate? Portland home value guide</h3><p>How online estimates compare with real sale prices, and what that means for buyers.</p><span class="bs-more">Read the guide</span></span>
    </a>
    <a class="bs-card" href="https://www.portlandrealestate.guide/blog/portland-condos-townhomes/" target="_blank" rel="noopener noreferrer">
     <img class="bs-img" src="https://assets.site-static.com/blogphotos/7740/49166-49166-portland-condos-hoa-unfade-1208-1200x675.jpg" alt="Portland condos and townhomes thumbnail" width="1200" height="675" loading="lazy" decoding="async">
@@ -548,11 +576,64 @@ footer b{color:#fff}
   </div>
  </div>
 </section>
+<section class="seller" id="homeowners" aria-labelledby="seller-h">
+ <div class="wrap">
+  <div class="seller-card">
+   <div>
+    <div class="eyebrow">For homeowners</div>
+    <h2 id="seller-h">Received a letter or offer about your home?</h2>
+    <p>This research database is built from public loan records, and as a homeowner you are always in control. If you received something from us, we'd be glad to talk, or we'll remove your home from the list.</p>
+   </div>
+   <div class="seller-actions">
+    <button class="btn btn-p" type="button" data-seller="inquiry">I received an offer and want to talk</button>
+    <button class="btn btn-s" type="button" data-seller="optout">Remove my home from the list</button>
+   </div>
+  </div>
+ </div>
+</section>
 <footer><div class="wrap"><b>Kevin Donahue, Realtor® | eXp Realty, LLC</b> · PortlandRealEstate.guide. Information is deemed reliable but not guaranteed and is for research only. It is not an offer of credit or a loan estimate. Loan assumptions are subject to lender approval, and VA entitlement rules apply.</div></footer>
 
 <div class="scrim" id="scrim"></div>
+
+<div class="modal" id="m-seller-inquiry" role="dialog" aria-modal="true" aria-labelledby="si-h" aria-hidden="true">
+ <div class="mhead"><h2 id="si-h">Let's talk about your home</h2><button class="x" data-close-seller aria-label="Close">×</button></div>
+ <div class="mbody">
+  <div class="seller-form-wrap">
+  <p>Tell us how to reach you and which home this is about. Kevin will follow up personally, with no pressure.</p>
+  <form class="form" id="siform" novalidate>
+   <div class="f full"><label for="si-name">Name</label><input id="si-name" required autocomplete="name"></div>
+   <div class="f"><label for="si-email">Email</label><input id="si-email" type="email" autocomplete="email"></div>
+   <div class="f"><label for="si-phone">Phone</label><input id="si-phone" type="tel" autocomplete="tel"></div>
+   <div class="f full"><label for="si-ref">Property address or reference ID</label><input id="si-ref" required placeholder="From the letter or offer you received"></div>
+   <div class="f full"><label for="si-msg">Message (optional)</label><textarea id="si-msg" placeholder="Questions, timing, or the best time to reach you"></textarea></div>
+   <p class="full" id="si-err" style="margin:0;color:#b5452f;font-size:14px" hidden></p>
+   <div class="full"><button class="btn btn-p" type="submit" style="width:100%">Send my message</button></div>
+  </form>
+  <p class="fine">Your details are used only to respond to you about your home.</p>
+  </div>
+  <div class="ok-state" hidden><div class="tick">✓</div><h3>Thanks, we got your message</h3><p>Kevin will reach out soon to talk it through.</p><button class="btn btn-s" type="button" data-close-seller>Close</button></div>
+ </div>
+</div>
+<div class="modal" id="m-seller-optout" role="dialog" aria-modal="true" aria-labelledby="so-h" aria-hidden="true">
+ <div class="mhead"><h2 id="so-h">Remove my home from the list</h2><button class="x" data-close-seller aria-label="Close">×</button></div>
+ <div class="mbody">
+  <div class="seller-form-wrap">
+  <p>Enter the property address or the reference ID printed on the letter, and we'll remove that home from our outreach list.</p>
+  <form class="form" id="soform" novalidate>
+   <div class="f full"><label for="so-ref">Property address or reference ID</label><input id="so-ref" required placeholder="From the letter or offer you received"></div>
+   <div class="f"><label for="so-name">Name (optional)</label><input id="so-name" autocomplete="name"></div>
+   <div class="f"><label for="so-email">Email (optional)</label><input id="so-email" type="email" autocomplete="email"></div>
+   <p class="full" id="so-err" style="margin:0;color:#b5452f;font-size:14px" hidden></p>
+   <div class="full"><button class="btn btn-p" type="submit" style="width:100%">Remove my home</button></div>
+  </form>
+  <p class="fine">We use this only to honor your removal request.</p>
+  </div>
+  <div class="ok-state" hidden><div class="tick">✓</div><h3>Removal request received</h3><p>We'll remove that home from our outreach list.</p><button class="btn btn-s" type="button" data-close-seller>Close</button></div>
+ </div>
+</div>
+
 <aside class="drawer" id="d-prop" role="dialog" aria-modal="true" aria-labelledby="dp-h" aria-hidden="true">
- <div class="dhead"><h2 id="dp-h">Payment &amp; details</h2><button class="x" data-close aria-label="Close">×</button></div>
+ <div class="dhead dhead-logo"><h2 id="dp-h">Payment &amp; details</h2><img class="dh-logo" src="https://cdn.sitephotos.sierrastatic.com/7740_logo_blank-project-1--20260521051250.png" alt="PortlandRealEstate.guide" width="562" height="142" decoding="async"><button class="x" data-close aria-label="Close">×</button></div>
  <div class="dbody" id="dp-body"></div>
  <div class="dfoot" id="dp-foot"></div>
 </aside>
@@ -582,8 +663,8 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const fmt$=n=>n==null?'—':'$'+Math.round(n).toLocaleString('en-US');
 const fmtK=n=>n==null?'—':(n>=1e6?'$'+(n/1e6).toFixed(n>=1e7?0:2).replace(/\.?0+$/,'')+'M':'$'+Math.round(n/1000)+'k');
 const num=v=>{const x=parseFloat(String(v).replace(/[^0-9.]/g,''));return isNaN(x)?0:x};
-const PAGE=24;
-let D,N,C,idx=[],shown=PAGE,saved=new Set(JSON.parse(localStorage.getItem('alf-saved')||'[]')),current=null,unlockReq=new Set(),lead=JSON.parse(localStorage.getItem('alf-lead')||'null');
+const PAGE=24,FIRST=23;
+let D,N,C,idx=[],shown=FIRST,saved=new Set(JSON.parse(localStorage.getItem('alf-saved')||'[]')),current=null,unlockReq=new Set(),lead=JSON.parse(localStorage.getItem('alf-lead')||'null');
 const A={cash:50000,rate:8,io:false,term:30};
 const F={};
 // payment math
@@ -643,7 +724,7 @@ function run(){
   if(built&&!(C.yr[i]>=built))continue;
   out.push(i);
  }
- sortIdx(out);idx=out;shown=PAGE;
+ sortIdx(out);idx=out;shown=FIRST;
  render();chips();
  window.__lastFilterMs=performance.now()-t0;
 }
@@ -695,10 +776,13 @@ function card(i){
  '<div class="cact"><button class="btn btn-p btn-sm" data-open="'+i+'">Payment &amp; details</button><button class="btn btn-s btn-sm" data-save="'+i+'" aria-pressed="'+on+'">'+(on?'Saved':'Save for outreach')+'</button></div>'+
  '</article>';
 }
+const GRID_CTA='<aside class="card gridcta" aria-label="From the PortlandRealEstate.guide blog"><a class="gc-media" href="https://www.portlandrealestate.guide/blog/2026-nextgen-homebuyer-report/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="https://assumable-loan-finder.portlandrealestate-guide.workers.dev/assets/blog-nextgen-homebuyer-report.jpg" alt="" width="998" height="569" loading="eager" decoding="async"></a><div class="gc-body"><span class="gc-kick">First-time buyers</span><h3>Think you need 20% down?</h3><p>What the 2026 NextGen Homebuyer Report reveals about first-time buyers, down payments and buying a home.</p><a class="btn btn-p gc-btn" href="https://www.portlandrealestate.guide/blog/2026-nextgen-homebuyer-report/" target="_blank" rel="noopener noreferrer">Read the 2026 report</a></div></aside>';
 function render(){
  const g=$('#grid');
  if(!idx.length){g.innerHTML='<div class="empty"><h3>No homes match these filters</h3><p>Try a higher max rate or value, or remove a filter above.</p><button class="btn btn-s btn-sm" id="reset2">Reset all filters</button></div>';$('#more').innerHTML='';return}
- g.innerHTML=idx.slice(0,shown).map(card).join('');
+ const cards=idx.slice(0,shown).map(card);
+ if(cards.length>=8)cards.splice(8,0,GRID_CTA);
+ g.innerHTML=cards.join('');
  const end=Math.min(shown,idx.length);
  $('#more').innerHTML='<p>Showing 1–'+end.toLocaleString()+' of '+idx.length.toLocaleString()+'</p>'+(end<idx.length?'<button class="btn btn-s" id="loadmore">Show '+Math.min(PAGE,idx.length-end)+' more homes</button>':'');
 }
@@ -750,6 +834,10 @@ function renderList(sent){
  '<p class="full" id="o-err" style="margin:0;color:#b5452f;font-size:14px" hidden></p><div class="full"><button class="btn btn-p" type="submit" style="width:100%"'+(items.length?'':' disabled')+'>Send outreach request</button></div></form></div>';
  prefillLead();
 }
+
+let sellerFocus=null;
+function openSeller(kind){sellerFocus=document.activeElement;const m=$('#m-seller-'+kind);m.querySelector('.seller-form-wrap').hidden=false;m.querySelector('.ok-state').hidden=true;m.querySelector('form').reset();m.querySelector('[id$="-err"]').hidden=true;m.classList.add('on');m.setAttribute('aria-hidden','false');$('#scrim').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>{const f=m.querySelector('input');if(f)f.focus()},60)}
+function closeSeller(){const open=$$('.modal.on').filter(m=>m.id.indexOf('m-seller-')===0);if(!open.length)return false;open.forEach(m=>{m.classList.remove('on');m.setAttribute('aria-hidden','true')});if(!$$('.drawer.on').length&&!$('#m-unlock').classList.contains('on')){$('#scrim').classList.remove('on');document.body.style.overflow=''}if(sellerFocus)sellerFocus.focus();return true}
 let unlockFocus=null;
 const LEAD_URL='https://assumable-loan-finder.portlandrealestate-guide.workers.dev/api/lead';
 function ev(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{})}catch(e){}}
@@ -770,7 +858,7 @@ function bind(){
  let tm;const deb=()=>{clearTimeout(tm);tm=setTimeout(run,120)};
  $('#q-loc').addEventListener('input',deb);
  $$('.filters select').forEach(s=>s.addEventListener('change',run));
- $('#sort').addEventListener('change',()=>{sortIdx(idx);shown=PAGE;render()});
+ $('#sort').addEventListener('change',()=>{sortIdx(idx);shown=FIRST;render()});
  const tog=(b,p)=>{const o=!$(p).classList.contains('open');$(p).classList.toggle('open',o);$(b).setAttribute('aria-expanded',o);$(b).setAttribute('aria-pressed',o)};
  $('#t-more').onclick=()=>tog('#t-more','#p-more');$('#t-pay').onclick=()=>tog('#t-pay','#p-pay');
  const reset=()=>{filterDefs.forEach(([id])=>$('#'+id).value='');run()};
@@ -780,10 +868,12 @@ function bind(){
  $('#a-cash').addEventListener('blur',()=>$('#a-cash').value=fmt$(A.cash));$('#a-rate').addEventListener('blur',()=>$('#a-rate').value=A.rate.toFixed(2).replace(/0$/,'')+'%');
  $$('#a-structure button').forEach(b=>b.onclick=()=>{A.io=b.dataset.v==='io';$$('#a-structure button').forEach(x=>x.setAttribute('aria-pressed',x===b));rerender()});
  document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-save],[data-open],[data-clear],[data-close],[data-unsave],[data-unlock],[data-close-modal],#loadmore,#reset2,#open-list,#dp-golist,#scrim');if(!t)return;
+  const t=e.target.closest('[data-save],[data-open],[data-clear],[data-close],[data-unsave],[data-unlock],[data-close-modal],[data-close-seller],[data-seller],#loadmore,#reset2,#open-list,#dp-golist,#scrim');if(!t)return;
+  if(t.hasAttribute('data-seller'))return openSeller(t.getAttribute('data-seller'));
   if(t.hasAttribute('data-unlock'))return openUnlock(t.getAttribute('data-unlock'));
+  if(t.hasAttribute('data-close-seller'))return closeSeller();
   if(t.hasAttribute('data-close-modal'))return closeUnlock();
-  if(t.id==='scrim'){if(closeUnlock())return;return closeD()}
+  if(t.id==='scrim'){if(closeSeller())return;if(closeUnlock())return;return closeD()}
   if(t.hasAttribute('data-close'))return closeD();
   if(t.dataset.save!=null)return toggleSave(+t.dataset.save);
   if(t.dataset.open!=null)return openProp(+t.dataset.open);
@@ -797,6 +887,19 @@ function bind(){
  document.addEventListener('input',e=>{if(e.target.id==='dp-cash'){dCash=num(e.target.value);s2()}if(e.target.id==='dp-price'){dPrice=num(e.target.value)||null;s2()}});
  document.addEventListener('focusout',e=>{if(e.target.id==='dp-cash'&&dCash!=null)e.target.value=fmt$(dCash);if(e.target.id==='dp-price'&&dPrice!=null)e.target.value=fmt$(dPrice)});
  document.addEventListener('submit',e=>{
+  if(e.target.id==='siform'||e.target.id==='soform'){e.preventDefault();
+   const inq=e.target.id==='siform',pre=inq?'#si-':'#so-',err=$(pre+'err'),m=$('#m-seller-'+(inq?'inquiry':'optout'));
+   const v=id=>{const el=$(id);return el?el.value.trim():''};
+   const name=v(pre+'name'),email=v(pre+'email'),phone=inq?v('#si-phone'):'',ref=v(pre+'ref'),msg=inq?v('#si-msg'):'';
+   const emailOk=!email||/^\S+@\S+\.\S+$/.test(email),phoneOk=phone.replace(/\D/g,'').length>=10;
+   let problem='';
+   if(inq){if(!name)problem='Please add your name.';else if(!email&&!phone)problem='Please add an email or a phone number.';else if(email&&!emailOk)problem='Please check the email address.';else if(phone&&!phoneOk)problem='Please check the phone number.';else if(!ref)problem='Please add the property address or reference ID.';}
+   else{if(!ref)problem='Please add the property address or reference ID.';else if(!emailOk)problem='Please check the email address.';}
+   if(problem){err.hidden=false;err.textContent=problem;return}
+   err.hidden=true;
+   const body=inq?{type:'seller_inquiry',name,email,phone,refId:ref,message:msg}:{type:'seller_optout',refId:ref,name,email};
+   sendLead(body);ev(inq?'seller_inquiry_submit':'seller_optout_submit');
+   m.querySelector('.seller-form-wrap').hidden=true;m.querySelector('.ok-state').hidden=false;return}
   if(e.target.id==='uform'){e.preventDefault();
    const name=$('#u-name').value.trim(),email=$('#u-email').value.trim(),phone=$('#u-phone').value.trim(),err=$('#u-err');
    if(!name||!/^\S+@\S+\.\S+$/.test(email)||phone.replace(/\D/g,'').length<10){err.hidden=false;err.textContent='Please add your name, a valid email, and a phone number.';return}
@@ -811,7 +914,7 @@ function bind(){
   const payload={name,email,phone:$('#o-phone').value.trim(),plan:$('#o-plan').value,note:$('#o-note').value.trim(),ids:[...saved],submittedAt:new Date().toISOString()};
   if(lead)payload.signupSource='street-view-unlock';
   window.__lastOutreach=payload;sendLead({type:'outreach',name,email,phone:payload.phone,plan:payload.plan,note:payload.note,ids:payload.ids,homes:payload.ids.map(id=>{const i=C.id.indexOf(id);return i<0?null:{id,city:city(i),zip:C.zip[i],rate:C.rate[i],loanType:L(i)}}).filter(Boolean)});ev('outreach_submit',{property_count:payload.ids.length,plan:payload.plan});renderList(payload)});
- document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(closeSeller())return;closeD()}});
 }
 function rerender(){if(['pay'].includes($('#sort').value))sortIdx(idx);render();if(current!=null&&$('#d-prop').classList.contains('on')){dCash=null;drawerBody()}if($('#d-list').classList.contains('on'))renderList()}
 })();
