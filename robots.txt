@@ -1,0 +1,7 @@
+# Assumable Mortgage Finder - PortlandRealEstate.guide
+User-agent: *
+Allow: /
+Disallow: /data/
+Disallow: /api/
+
+Sitemap: https://assumablemortgages.portlandrealestate.guide/sitemap.xml
