@@ -96,7 +96,7 @@ function buildSierra(rec) {
       summary += ' \u2014 ' + [[city, zip].filter(Boolean).join(' '), p.rate != null ? p.rate + '%' : ''].filter(Boolean).join(', ');
       lines.push('Property ID: ' + p.id, 'City: ' + city, 'ZIP: ' + zip, 'Rate: ' + (p.rate != null ? p.rate + '%' : ''), 'Loan Type: ' + (p.loanType || ''));
     } else {
-      lines.push('Unlocked the 2026 Oregon & Portland assistance guide (no specific property).');
+      lines.push('Unlocked the 2027 Oregon & Portland assistance guide (no specific property).');
     }
   } else {
     const n = rec.ids.length;
